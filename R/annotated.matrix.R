@@ -1,0 +1,41 @@
+
+#' @export
+qread.annotated.matrix <- function(
+	file, type, annot.cols=1, header=TRUE, sep="\t", comment.char="", quote="", check.names=FALSE, ...
+) {
+	x <- read.table(file,
+		header=header, sep=sep, comment.char=comment.char, quote=quote,
+		check.names=check.names, ...);
+
+	if (length(annot.cols) == 1) {
+		# Expand annot.cols into a vector
+		annot.cols <- 1:annot.cols;
+	}
+
+	# Extract meta information and data
+	meta <- data.frame(x[, annot.cols], check.names=check.names);
+	data <- as.matrix(x[, -annot.cols]);
+	
+	structure(list(meta=meta, data=data), class="annotated.matrix")
+}
+
+#' @export
+qwrite.annotated.matrix <- function(
+	x, file, type, quote=FALSE, sep="\t", row.names=FALSE, col.names=TRUE, ...
+) {
+	# Construct data.frame
+	d <- data.frame(x$meta, x$data, check.names=FALSE);
+
+	write.table(d, file,
+		quote=quote, sep=sep, row.names=row.names, col.names=col.names, ...)
+}
+
+#' @export
+qread.amtx <- function(file, type, annot.cols=1, ...) {
+	qread.annotated.matrix(file, annot.cols=annot.cols)
+}
+
+#' @export
+qwrite.amtx <- function(x, file, type, ...) {
+	qwrite.annotated.matrix(x, file)
+}
