@@ -14,7 +14,7 @@ A number of file and data types and be read using `qread` and written using
 Clone the repository, build the documentation with roxygen2, then install.
 
     $ git clone https://bitbucket.org/dshih/io.git
-    $ cd filename
+    $ cd io
     $ R
 
     R> library(roxygen2);
