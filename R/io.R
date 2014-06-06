@@ -11,6 +11,9 @@
 #' Both \code{\link{qread}} and \code{\link{qwrite}} can be readily extended
 #' to support additional types by defining specific S3 methods.
 #'
+#' Additionally, \code{\link{qdraw}} offers a unified interface for plotting
+#' to screen or various file formats.
+#'
 #' @docType package
 #' @name io
 NULL
