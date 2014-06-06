@@ -10,8 +10,8 @@
 #' @export
 #'
 #' @examples
-#' list.files(R.home());
-#' list_files(R.home());
+#' list.files(R.home())
+#' list_files(R.home())
 #'
 list_files <- function(path=".", full.names=FALSE,  ...) {
 	x <- list.files(path=path,  full.names=full.names, ...);

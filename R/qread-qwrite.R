@@ -16,20 +16,20 @@
 #'
 #' @examples
 #' \dontrun{
-#' data(cars);
+#' data(cars)
 #'
 #' # write data to an RDS file
-#' qwrite(cars, "cars.rds");
+#' qwrite(cars, "cars.rds")
 #' # infer output type based on the class of the cars object
-#' qwrite(cars, "cars.dfm", type=NA);
+#' qwrite(cars, "cars.dfm", type=NA)
 #'
 #' # read data back in
-#' x1 <- qread("cars.rds");
+#' x1 <- qread("cars.rds")
 #' # specify the type explicitly
-#' x3 <- qread("cars.dfm", type="data.frame");
+#' x3 <- qread("cars.dfm", type="data.frame")
 #' 
 #' # read all files (with extension) in current directory
-#' xs <- qread(".", pattern="cars");
+#' xs <- qread(".", pattern="cars")
 #' }
 #'
 qread <- function(file, type=NULL, ...) {
@@ -68,12 +68,12 @@ qread <- function(file, type=NULL, ...) {
 #'
 #' @examples
 #' \dontrun{
-#' data(cars);
+#' data(cars)
 #'
 #' # write data to a TSV file
-#' qwrite(cars, "cars.tsv");
+#' qwrite(cars, "cars.tsv")
 #' # infer output type based on the class of the cars object
-#' qwrite(as.matrix(cars), "cars.mtx", type=NA);
+#' qwrite(as.matrix(cars), "cars.mtx", type=NA)
 #' }
 #'
 qwrite <- function(x, file, type=NULL, ...) {
@@ -124,7 +124,7 @@ qwrite.default <- function(x, file, type, ...) {
 #' @export
 #'
 #' @examples
-#' io_supported("rds");
+#' io_supported("rds")
 #'
 io_supported <- function(type) {
 	type <- tolower(type);

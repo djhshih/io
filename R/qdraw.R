@@ -30,9 +30,7 @@
 #' options(plot.device=jpeg)
 #' qdraw(plot(1:10), "plot.jpeg")
 #'
-#' # Enable automatic plot format inference (default)
-#' To send the plot directly to a file, set global option \code{plot.device}
-#' to a printing device.
+#' # Enable automatic plot format inference
 #' options(plot.device=NULL)
 #'
 #' # Plot directly to file (format is inferred)
