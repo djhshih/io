@@ -59,7 +59,7 @@ underlying `read.table` function.
 
     str(cars_csv)
     
-Supports for other formats are available via optional dependencies
+Supports for other formats are available via optional dependencies.
 
     io_supported(c("xml", "yaml", "json", "hdf5"))
 
