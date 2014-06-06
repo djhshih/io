@@ -10,8 +10,8 @@
 #'              (for some types, a readable text-mode connection is
 #'              also accepted)
 #' @param type  data or file type
-#' @param ...   other arguments passed to the underyling function
-#' @return a data object (type depends on the underyling function)
+#' @param ...   other arguments passed to the underlying function
+#' @return a data object (type depends on the underlying function)
 #' @export
 #'
 qread <- function(file, type=NULL, ...) {
@@ -31,8 +31,8 @@ qread <- function(file, type=NULL, ...) {
 #' This function writes an object to file in a specified format.
 #'
 #' If \code{type} is \code{NULL}, the file type is inferred from 
-#' the file extension. If \code{type} is \code{NA} or if no file extension is
-#' available, \code{type} is inferred from \code{class(x)}.
+#' the file extension. If \code{type} is \code{NA} or if the file extension is
+#' unavailable or unknown, \code{type} is inferred from \code{class(x)}.
 #' See \code{\link{qwrite_types}} for supported file or data types.
 #' 
 #' @param x     data object to write
@@ -40,8 +40,8 @@ qread <- function(file, type=NULL, ...) {
 #'              (for some types, a writable text-mode connection is
 #'              also accepted)
 #' @param type  data or file type
-#' @param ...   other arguments passed to the underyling function
-#' @return a data object (object type depends on the underyling function)
+#' @param ...   other arguments passed to the underlying function
+#' @return a data object (object type depends on the underlying function)
 #' @export
 #'
 qwrite <- function(x, file, type=NULL, ...) {
@@ -52,10 +52,11 @@ qwrite <- function(x, file, type=NULL, ...) {
 	# Create a stub variable with the appropriate type
 	# prioritize the class of the object to be written
 	z <- NA;
-	if (is.na(type) || is.null(type)) {
+	if (is.null(type) || is.na(type)) {
 		class(z) <- class(x);
 	} else {
-		class(z) <- type;
+		# use specified/inferred type, with `class(x)` as fallback
+		class(z) <- c(type, class(x));
 	}
 
 	UseMethod("qwrite", z)
@@ -83,17 +84,26 @@ qwrite_types <- function() {
 
 #' @export
 qread.default <- function(file, type, ...) {
-	stop("File type is not specified and could not be inferred")
+	.qio_error(file, type)
 }
 
 #' @export
 qwrite.default <- function(x, file, type, ...) {
-	stop("File type is not specified and could not be inferred")
+	.qio_error(file, type)
+}
+
+.qio_error <- function(file, type) {
+	if (missing(type)) {
+		stop("File type is not specified and could not be inferred from file: ",
+			as.character(file));
+	} else {
+		stop(sprintf("File type `%s` is not supported", type));
+	}
 }
 
 .infer_filetype <- function(filename) {
 	type <- NULL;
-	if (inherits(filename, "filenamename")) {
+	if (inherits(filename, "filename")) {
 		if (!is.null(filename$ext)) {
 			type <- filename$ext;
 		}
