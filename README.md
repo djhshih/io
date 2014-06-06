@@ -25,34 +25,37 @@ Clone the repository, build the documentation with roxygen2, then install.
 
 ### Usage ###
 
-    #!/usr/bin/env Rscript
+Load the library and use `qwrite` to write data and `qread` to read data.
 
     library(io);
     data(cars);
     
-    # output type is inferred automatically from the file extension
+Output type is inferred automatically from the file extension.
+
     qwrite(cars, "cars.rds");
     qwrite(cars, "cars.csv");
     
-    # input type is also inferred automatically
+Input type is also inferred automatically.
+
     cars_rds <- qread("cars.rds");
     cars_csv <- qread("cars.csv");
     
-    # RDS format preserves the R object
+RDS format preserves the R object.
+
     identical(cars_rds, cars);
     ## TRUE
     
-    # CSV format does not preserve the R object
-    # (but may be more easily read by another software)
+CSV format does not preserve the R object (but it may be more easily read by other programs).
+
     identical(cars_csv, cars);
     ## FALSE
     
-    # In cars_csv, the data is read in as integer instead of numeric
-    # by the underlying `read.table` function
+In `cars_csv`, the data is read in as integer instead of numeric by the underlying `read.table` function.
+
     str(cars_csv);
     
-    # Support of other formats are possible via optional dependencies
+Supports for other formats are available via optional dependencies
+
     io_supported(c("xml", "yaml", "json", "hdf5"));
 
 See `?io`.
-
