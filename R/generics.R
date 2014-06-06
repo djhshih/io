@@ -35,7 +35,7 @@
 qread <- function(file, type=NULL, ...) {
 	.qread(
 		if (inherits(file, "filename")) as.character(file) else file,
-		if (is.null(type)) .infer_filetype(file) else type,
+		if (is.null(type)) .infer_file_type(file) else type,
 		...
 	)
 }
@@ -80,7 +80,7 @@ qwrite <- function(x, file, type=NULL, ...) {
 	.qwrite(
 		x,
 		if (inherits(file, "filename")) as.character(file) else file,
-		if (is.null(type)) .infer_filetype(file) else type,
+		if (is.null(type)) .infer_file_type(file) else type,
 		...
 	)
 }
@@ -144,26 +144,3 @@ io_supported <- function(type) {
 	}
 }
 
-.infer_filetype <- function(filename) {
-	type <- NULL;
-	if (inherits(filename, "filename")) {
-		if (!is.null(filename$ext)) {
-			type <- filename$ext[length(filename$ext)];
-		}
-	} else if (is.character(filename)) {
-		# Strip possible leading periods
-		path <- sub("^\\.+", "", filename);
-		# Determine type from file extension
-		parts <- strsplit(path, ".", fixed=TRUE)[[1]];
-		if (length(parts) > 1) {
-			type <- parts[length(parts)];
-		} else {
-			# filename has no period: assume it points to a directory
-			type <- "directory";
-		}
-	}
-	# `type` may remain NULL if extension is not available
-	# or filename actually points to an open connection
-
-	if (is.null(type)) NULL else tolower(type)
-}
