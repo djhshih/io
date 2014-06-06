@@ -107,7 +107,7 @@ qwrite.default <- function(x, file, type, ...) {
 	type <- NULL;
 	if (inherits(filename, "filename")) {
 		if (!is.null(filename$ext)) {
-			type <- filename$ext;
+			type <- filename$ext[length(filename$ext)];
 		}
 	} else if (is.character(filename)) {
 		# Determine type from file extension
