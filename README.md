@@ -25,6 +25,8 @@ Clone the repository, build the documentation with roxygen2, then install.
 
 ### Usage ###
 
+    #!/usr/bin/env Rscript
+
     library(io);
     data(cars);
     
@@ -32,15 +34,15 @@ Clone the repository, build the documentation with roxygen2, then install.
     qwrite(cars, "cars.rds");
     qwrite(cars, "cars.csv");
     
-		# input type is also inferred automatically
+    # input type is also inferred automatically
     cars_rds <- qread("cars.rds");
     cars_csv <- qread("cars.csv");
     
-		# RDS format preserves the R object
+    # RDS format preserves the R object
     identical(cars_rds, cars);
     ## TRUE
-
-		# CSV format does not preserve the R object
+    
+    # CSV format does not preserve the R object
     # (but may be more easily read by another software)
     identical(cars_csv, cars);
     ## FALSE
