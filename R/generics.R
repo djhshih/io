@@ -56,6 +56,8 @@ qwrite <- function(x, file, type=NULL, ...) {
 		class(z) <- class(x);
 	} else {
 		# use specified/inferred type, with `class(x)` as fallback
+		# this allows one to write object in its native text format while
+		# using a generic extension (e.g. txt)
 		class(z) <- c(type, class(x));
 	}
 
