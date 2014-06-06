@@ -6,9 +6,9 @@
 #' the file extension.
 #' See \code{\link{qread_types}} for supported file or data types.
 #' 
-#' @param file  filename (character or \code{filename::filename})
-#'              (for some types, a readable text-mode connection is
-#'              also accepted)
+#' @param file  filename (character or \code{filename::filename}),
+#'              a readable text-mode connection (for some types),
+#'              or path to existing directory
 #' @param type  data or file type
 #' @param ...   other arguments passed to the underlying function
 #' @return a data object (type depends on the underlying function)
@@ -22,7 +22,7 @@ qread <- function(file, type=NULL, ...) {
 	# Create a stub variable with the appropriate type
 	z <- NA;
 	class(z) <- type;
-	
+
 	UseMethod("qread", z)
 }
 
@@ -36,9 +36,9 @@ qread <- function(file, type=NULL, ...) {
 #' See \code{\link{qwrite_types}} for supported file or data types.
 #' 
 #' @param x     data object to write
-#' @param file  filename (character or \code{filename::filename})
-#'              (for some types, a writable text-mode connection is
-#'              also accepted)
+#' @param file  filename (character or \code{filename::filename}),
+#'              a readable text-mode connection (for some types),
+#'              or path to existing directory
 #' @param type  data or file type
 #' @param ...   other arguments passed to the underlying function
 #' @return a data object (object type depends on the underlying function)
@@ -110,11 +110,17 @@ qwrite.default <- function(x, file, type, ...) {
 			type <- filename$ext[length(filename$ext)];
 		}
 	} else if (is.character(filename)) {
+		# Strip possible leading periods
+		path <- sub("^\\.+", "", filename);
 		# Determine type from file extension
-		parts <- strsplit(filename, ".", fixed=TRUE)[[1]];
+		parts <- strsplit(path, ".", fixed=TRUE)[[1]];
 		if (length(parts) > 1) {
 			type <- parts[length(parts)];
+		} else {
+			# filename has no period: assume it points to a directory
+			type <- "directory";
 		}
 	}
+
 	if (is.null(type)) NULL else tolower(type)
 }
