@@ -1,60 +1,61 @@
-#' Initialize a plot device
+#' Draw to a plot device
 #'
-#' This funtion initializes a device for plotting to screen, a file, or both.
+#' This funtion draws a plot to screen, a file, or both.
 #'
-#' To send the plot to screen, set \code{options(plot.device=NA)}.
+#' To send the plot to screen, set \code{device} to NA (default).
 #' Optionally, to print the plot on screen to a file, specify \code{file}.
-#' The parameter \code{file} will be stored in the global option
-#' \code{plot.file}, which will be used by \code{\link{end_plot}}.
-#' 
-#' To send the plot directly to a file, set global option \code{plot.device}
-#' to a printing device.
 #'
-#' If \code{plot.device} is \code{NULL}, the correct printing device will be
-#' inferred from the file extension.
+#' If \code{device} is \code{NULL}, the plot will be sent to the
+#' the specified \code{file} using a printing device inferred from the file 
+#' extension.
 #'
-#' By default, all plots are sent to screen.
+#' Set the global option \code{plot.device} to affect multiple plots.
 #' Graphical parameters including \code{width}, \code{height}, \code{res},
 #' \code{units} are obtained from the global option \code{getOption("plot")}.
 #'
+#' @param expr   expression for plotting
 #' @param file   filename
+#' @param device plot device
 #' @param width  plot width [default: 5]
-#' @param height  plot height [default: 5]
+#' @param height plot height [default: 5]
 #' @param aspect.ratio  ratio of width to height
 #' @param units  unit of plot dimension [default: "in"]
 #' @param res    bitmap resolution, used only by bitmap formats [default: 300]
 #' @param ...    other arguments passed to the plot device function
 #' @export
-#' @seealso \code{\link{end_plot}}
 #'
 #' @examples
 #' \dontrun{
-#' # Set device to pdf
-#' # NB  Extensions of plot file name may need to be updated to reflect
-#' #     file format
-#' options(plot.device=pdf)
+#' # Set device to jpeg (remember to update file extensions for printed plots)
+#' options(plot.device=jpeg)
+#' qdraw(plot(1:10), "plot.jpeg")
 #'
-#' # Plot to screen, then print to file (display will not be closed)
-#' options(plot.device=NA)
-#' init_plot("plot.png")
-#' plot(1:10)
-#' end_plot()
+#' # Enable automatic plot format inference (default)
+#' To send the plot directly to a file, set global option \code{plot.device}
+#' to a printing device.
+#' options(plot.device=NULL)
 #'
 #' # Plot directly to file (format is inferred)
-#' options(plot.device=NULL)
-#' init_plot("plot.pdf")
-#' plot(1:10)
-#' end_plot()
+#' qdraw(plot(1:10), "plot.pdf")
+#'
+#' # Plot to screen, then print to file (display will not be closed)
+#' qdraw(plot(1:10), "plot.png", device=NA)
+#' 
+#' # If an error occurs, be sure to clear the current plot
+#' dev.off()
+#' # or clear all plots
+#' graphics.off()
 #' }
 #'
-init_plot <- function(
-	file=NULL, width=NULL, height=NULL,
+qdraw <- function(
+	expr,
+	file=NULL, device=getOption("plot.device"),
+	width=NULL, height=NULL,
 	aspect.ratio=NULL, units=NULL, res=NULL,
 	...
 ) {
 
 	# Set options
-	device <- getOption("plot.device");
 	opts <- getOption("plot");
 	if (is.null(res)) res <- opts$res;
 	if (is.null(units)) units <- opts$units;
@@ -78,8 +79,7 @@ init_plot <- function(
 	# Convert filename::filename to character
 	if (inherits(file, "filename")) file <- as.character(file);
 
-
-	# Set up device
+	# Infer the device
 	if (is.null(device)) {
 		# infer device from file extension
 		if (!is.null(file)) {
@@ -93,75 +93,58 @@ init_plot <- function(
 		device <- .infer_device_type(device);
 	}
 
+	# Set up the device
 	if (is.function(device)) {
-		if (
-			# vector formats
-			identical(device, pdf) ||
-			identical(device, postscript) ||
-			identical(device, cairo_pdf) ||
-			identical(device, cairo_ps) ||
-			identical(device, svg)
-		) {
+
+		device.class <- .get_device_class(device);
+		if (device.class == "vector") {
 			# set oneflie=FALSE to facilitate embedded base plot in grid
 			device(width=width, height=height, file=file, onefile=FALSE, ...);
-
-		} else if (
-			# bitmap formats
-			identical(device, png) ||
-			identical(device, jpeg) ||
-			identical(device, bmp) ||
-			identical(device, tiff)
-		) {
+		} else if (device.class == "bitmap") {
 			device(width=width, height=height, filename=file,
 				units=units, res=res, ...);
-
 		} else {
-			# Assume device plots to screen (no file name will be passed)
+			# Assume device plots to screen (no printing later)
 			device(width=width, height=height, ...);
 		}
-
-		# Set plot.file to NULL to prevent dev.print
-		options(plot.file=NULL);
+		# Set file to NULL to prevent dev.print
+		file <- NULL;
 
 	} else if (is.na(device)) {
+
 		# Use default device (i.e. screen)
 		dev.new(width=width, height=height, ...);
-		# Store file in global option (possibly required for dev.print later)
-		options(plot.file=file);
 
 	} else {
 		stop("Unknown plot output device type")
 	}
-}
 
-#' Finalize a plot device
-#' 
-#' This function finalizes a plot device.
-#'
-#' If the plot was sent to screen, no action is taken if no \code{file}
-#' was specified when \code{\link{init_plot}} was called or when
-#' \code{end_plot} is called now. If \code{file} is available, the plot
-#' will be printed to file and also remain on screen.
-#'
-#' If the plot was sent to a file, the device will be closed.
-#'
-#' @param ...   other arguments passed to \code{\link{dev.print}}
-#' @export
-#' @seealso \code{\link{init_plot}}
-#'
-end_plot <- function(...) {
-	file <- getOption("plot.file");
-	device <- getOption("plot.device");
+	# Evaluate the plotting expression
+	g <- eval(substitute(expr));
+	if (inherits(g, "ggplot")) print(g);
+
+	# Finalize the plotting device
 	if (is.null(device) || is.function(device) || is.character(device)) {
 		# Assume plot was sent to a file: close device
 		# NB  Do not set plot.device option to a screen device!
 		dev.off();
 	} else if (is.na(device)) {
-		# plot was possibly sent to screen
+		# plot was sent to screen
 		if (!is.null(file)) {
 			# plot.print is specified: print to file
 			# infer file and device type from file extension
-			dev.print(.infer_device_type(.infer_file_type(file)), file, ...);
+			print.device <- .infer_device_type(.infer_file_type(file));
+			device.class <- .get_device_class(print.device);
+			if (device.class == "vector") {
+				# set oneflie=FALSE to facilitate embedded base plot in grid
+				dev.print(print.device, width=width, height=height, file=file,
+					onefile=FALSE, ...);
+			} else if (device.class == "bitmap") {
+				dev.print(print.device, width=width, height=height, filename=file,
+					units=units, res=res, ...);
+			} else {
+				stop("Could not infer plot output device type")
+			}
 		}
 		# otherwise, leave device open and do nothing
 	} else {
@@ -169,6 +152,31 @@ end_plot <- function(...) {
 	}
 
 	invisible()
+}
+
+.get_device_class <- function(device) {
+	if (
+		# vector formats
+		identical(device, pdf) ||
+		identical(device, postscript) ||
+		identical(device, cairo_pdf) ||
+		identical(device, cairo_ps) ||
+		identical(device, svg)
+	) {
+		"vector"
+
+	} else if (
+		# bitmap formats
+		identical(device, png) ||
+		identical(device, jpeg) ||
+		identical(device, bmp) ||
+		identical(device, tiff)
+	) {
+		"bitmap"
+
+	} else {
+		NA
+	}
 }
 
 .infer_device_type <- function(name) {
