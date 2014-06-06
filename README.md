@@ -4,7 +4,7 @@
 in a simple, unified way.
 A number of file and data types can be read using `qread` and written using
 `qwrite`.
-Plots be drawn on screen or printed to file using `qdraw`.
+Plots can be drawn on screen or printed to file using `qdraw`.
 File formats are automatically inferred from filename extensions.
 
 ### Dependencies ###
