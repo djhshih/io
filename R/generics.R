@@ -33,14 +33,18 @@
 #' }
 #'
 qread <- function(file, type=NULL, ...) {
-	if (is.null(type)) {
-		type <- .infer_filetype(file);
-	}
+	.qread(
+		if (inherits(file, "filename")) as.character(file) else file,
+		if (is.null(type)) .infer_filetype(file) else type,
+		...
+	)
+}
 
+.qread <- function(file, type, ...) {
 	# Create a stub variable with the appropriate type
 	z <- NA;
 	class(z) <- type;
-
+	
 	UseMethod("qread", z)
 }
 
@@ -73,10 +77,15 @@ qread <- function(file, type=NULL, ...) {
 #' }
 #'
 qwrite <- function(x, file, type=NULL, ...) {
-	if (is.null(type)) {
-		type <- .infer_filetype(file);
-	}
+	.qwrite(
+		x,
+		if (inherits(file, "filename")) as.character(file) else file,
+		if (is.null(type)) .infer_filetype(file) else type,
+		...
+	)
+}
 
+.qwrite <- function(x, file, type, ...) {
 	# Create a stub variable with the appropriate type
 	# prioritize the class of the object to be written
 	z <- NA;
@@ -92,11 +101,13 @@ qwrite <- function(x, file, type=NULL, ...) {
 	UseMethod("qwrite", z)
 }
 
+#' @method qread default
 #' @export
 qread.default <- function(file, type, ...) {
 	.qio_error(file, type)
 }
 
+#' @method qwrite default
 #' @export
 qwrite.default <- function(x, file, type, ...) {
 	.qio_error(file, type)
@@ -151,6 +162,8 @@ io_supported <- function(type) {
 			type <- "directory";
 		}
 	}
+	# `type` may remain NULL if extension is not available
+	# or filename actually points to an open connection
 
 	if (is.null(type)) NULL else tolower(type)
 }

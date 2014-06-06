@@ -1,3 +1,4 @@
+#' @method qread list
 #' @export
 qread.list <- function(file, type, ...) {
 	d <- read.table(file, header=FALSE, sep="=", strip.white=TRUE, ...);
@@ -9,6 +10,7 @@ qread.list <- function(file, type, ...) {
 	x
 }
 
+#' @method qwrite list
 #' @export
 qwrite.list <- function(x, file, type, ...) {
 	# Convert `x` to key-value data.frame suitable for writing to file
@@ -42,10 +44,13 @@ qwrite.list <- function(x, file, type, ...) {
 		quote=2, sep="=", row.names=FALSE, col.names=FALSE, ...)
 }
 
+#' @method qread lst
+#' @export
 qread.lst <- function(file, type, ...) {
 	qread.list(file)
 }
 
+#' @method qwrite lst
 #' @export
 qwrite.lst <- function(x, file, type, ...) {
 	qwrite.list(x, file)

@@ -1,4 +1,5 @@
 
+#' @method qread annotated.matrix
 #' @export
 qread.annotated.matrix <- function(
 	file, type, annot.cols=1, header=TRUE, sep="\t", comment.char="", quote="", check.names=FALSE, ...
@@ -19,6 +20,7 @@ qread.annotated.matrix <- function(
 	structure(list(meta=meta, data=data), class="annotated.matrix")
 }
 
+#' @method qwrite annotated.matrix
 #' @export
 qwrite.annotated.matrix <- function(
 	x, file, type, quote=FALSE, sep="\t", row.names=FALSE, col.names=TRUE, ...
@@ -30,11 +32,13 @@ qwrite.annotated.matrix <- function(
 		quote=quote, sep=sep, row.names=row.names, col.names=col.names, ...)
 }
 
+#' @method qread amtx
 #' @export
 qread.amtx <- function(file, type, annot.cols=1, ...) {
 	qread.annotated.matrix(file, annot.cols=annot.cols)
 }
 
+#' @method qwrite amtx
 #' @export
 qwrite.amtx <- function(x, file, type, ...) {
 	qwrite.annotated.matrix(x, file)

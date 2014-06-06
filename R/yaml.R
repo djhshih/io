@@ -1,3 +1,4 @@
+#' @method qread yaml
 #' @export
 qread.yaml <- function(file, type, ...) {
 	require(yaml);
@@ -5,6 +6,7 @@ qread.yaml <- function(file, type, ...) {
 	yaml.load_file(file, ...)
 }
 
+#' @method qwrite yaml
 #' @export
 qwrite.yaml <- function(x, file, type, append=FALSE, ...) {
 	require(yaml);

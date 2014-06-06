@@ -25,6 +25,7 @@ list.files.only <- function(path=".", full.names=FALSE,  ...) {
 }
 
 # Read files from directory
+#' @method qread directory
 #' @export
 qread.directory <- function(file, type, pattern=".*\\..*", closures=FALSE, ...) {
 	if (!is.character(file) || !file.info(file)$isdir) {
@@ -54,6 +55,7 @@ qread.directory <- function(file, type, pattern=".*\\..*", closures=FALSE, ...) 
 }
 
 # Write objects to directory
+#' @method qwrite directory
 #' @export
 qwrite.directory <- function(x, file, type, file.types=NULL, ...) {
 	if (!is.list(x) || is.null(names(x))) {

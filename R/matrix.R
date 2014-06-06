@@ -1,3 +1,4 @@
+#' @method qread matrix
 #' @export
 qread.matrix <- function(
 	file, type, header=TRUE, sep="\t", row.names=1, comment.char="",
@@ -19,6 +20,7 @@ qread.matrix <- function(
 	}
 }
 
+#' @method qwrite matrix
 #' @export
 qwrite.matrix <- function(
 	x, file, type, quote=FALSE, sep="\t", row.names=TRUE, col.names=NA, ...
@@ -27,11 +29,13 @@ qwrite.matrix <- function(
 		quote=quote, sep=sep, row.names=row.names, col.names=col.names, ...)
 }
 
+#' @method qread mtx
 #' @export
 qread.mtx <- function(file, type, ...) {
 	qread.matrix(file)
 }
 
+#' @method qwrite mtx
 #' @export
 qwrite.mtx <- function(x, file, type, ...) {
 	qwrite.matrix(x, file)

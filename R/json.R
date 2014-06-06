@@ -1,3 +1,4 @@
+#' @method qread json
 #' @export
 qread.json <- function(file, type, ...) {
 	require(jsonlite);
@@ -5,6 +6,7 @@ qread.json <- function(file, type, ...) {
 	unserializeJSON(paste(readLines(file), collapse="\n"), ...)
 }
 
+#' @method qwrite json
 #' @export
 qwrite.json <- function(x, file, type, append=FALSE, ...) {
 	require(jsonlite);
