@@ -11,9 +11,9 @@
 #'
 #' @examples
 #' list.files(R.home());
-#' list.files.only(R.home());
+#' list_files(R.home());
 #'
-list.files.only <- function(path=".", full.names=FALSE,  ...) {
+list_files <- function(path=".", full.names=FALSE,  ...) {
 	x <- list.files(path=path,  full.names=full.names, ...);
 	if (!full.names) {
 		full.paths <- file.path(path, x);
@@ -35,7 +35,7 @@ qread.directory <- function(file, type, pattern=".*\\..*", closures=FALSE, ...) 
 	path <- file;
 
 	# Construct file names
-	fnames <- list.files.only(path, full.names=FALSE, pattern=pattern);
+	fnames <- list_files(path, full.names=FALSE, pattern=pattern);
 	# Prepend path
 	fnames.full <- file.path(path, fnames);
 	names(fnames.full) <- fnames;
