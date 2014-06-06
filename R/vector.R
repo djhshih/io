@@ -1,10 +1,14 @@
 #' @export
-qread.vector <- function(file, type, column=1, ...) {
+qread.numeric <- qread.character <- qread.vector <- function(
+	file, type, column=1, ...
+) {
 	read.table(file, header=FALSE, ...)[,column]
 }
 
 #' @export
-qwrite.vector <- function(x, file, type, column=1, ...) {
+qwrite.numeric <- qwrite.character <- qwrite.vector <- function(
+	x, file, type, column=1, ...
+) {
 	# Select column of matrix or data.frame if x is either of these types
 	if (!is.null(ncol(x))) {
 		x <- x[,column];
@@ -25,3 +29,34 @@ qread.vtr <- function(file, type, ...) {
 qwrite.vtr <- function(x, file, type, ...) {
 	qwrite.vector(x, file)
 }
+
+#' @export
+qread.numeric <- qread.vector;
+
+#' @export
+qwrite.numeric <- qwrite.vector;
+
+#' @export
+qread.integer <- qread.vector;
+
+#' @export
+qwrite.integer <- qwrite.vector;
+
+#' @export
+qread.single <- qread.vector;
+
+#' @export
+qwrite.single <- qwrite.vector;
+
+#' @export
+qread.double <- qread.vector;
+
+#' @export
+qwrite.double <- qwrite.vector;
+
+#' @export
+qread.character <- qread.vector;
+
+#' @export
+qwrite.character <- qwrite.vector;
+
