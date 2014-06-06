@@ -20,19 +20,16 @@
 #'
 #' # write data to an RDS file
 #' qwrite(cars, "cars.rds");
-#' # write data to a CSV file
-#' qwrite(cars, "cars.csv");
 #' # infer output type based on the class of the cars object
 #' qwrite(cars, "cars.dfm", type=NA);
 #'
 #' # read data back in
 #' x1 <- qread("cars.rds");
-#' x2 <- qread("cars.csv");
 #' # specify the type explicitly
 #' x3 <- qread("cars.dfm", type="data.frame");
 #' 
 #' # read all files (with extension) in current directory
-#' xs <- qread(".");
+#' xs <- qread(".", pattern="cars");
 #' }
 #'
 qread <- function(file, type=NULL, ...) {
@@ -69,9 +66,6 @@ qread <- function(file, type=NULL, ...) {
 #' \dontrun{
 #' data(cars);
 #'
-#' # write data to an HDF5 file, specifying the type explicitly
-#' # (requires rhdf5)
-#' qwrite(cars, "cars.dat", type="hd5f");
 #' # write data to a TSV file
 #' qwrite(cars, "cars.tsv");
 #' # infer output type based on the class of the cars object
@@ -117,13 +111,16 @@ qwrite.default <- function(x, file, type, ...) {
 #' @return list of logicals; \code{TRUE} if type is supported,
 #'         \code{FALSE} otherwise
 #' @export
+#'
+#' @examples
 #' io_supported("rds");
 #'
 io_supported <- function(type) {
 	type <- tolower(type);
-	list(
+	data.frame(
 		qread = type %in% sub("^qread\\.", "", as.character(methods(qread))),
-		qwrite = type %in% sub("^qwrite\\.", "", as.character(methods(qwrite)))
+		qwrite = type %in% sub("^qwrite\\.", "", as.character(methods(qwrite))),
+		row.names=type
 	)
 }
 

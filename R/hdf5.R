@@ -6,7 +6,7 @@ qread.hdf5 <- function(file, type, name="data", ...) {
 }
 
 #' @export
-qwrite.h5 <- qwrite.hdf5 <- function(x, file, type, name="data", ...) {
+qwrite.hdf5 <- function(x, file, type, name="data", ...) {
 	require(rhdf5);
 
 	if (is.character(file) && !file.exists(file)) {
