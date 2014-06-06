@@ -5,8 +5,8 @@
 #' Input or output file types can be inferred from filename extensions or
 #' specified explicity.
 #' 
-#' See \code{\link{qread_types}} and \code{\link{qwrite_types}} for a list of
-#' supported data or file types.
+#' Use \code{link{io_supported}} to check wehather a data or file type is 
+#' supported.
 #'
 #' Both \code{\link{qread}} and \code{\link{qwrite}} can be readily extended
 #' to support additional types by defining specific S3 methods.

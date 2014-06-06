@@ -4,7 +4,7 @@
 #'
 #' If \code{type} is \code{NULL}, the file type is inferred from 
 #' the file extension.
-#' See \code{\link{qread_types}} for supported file or data types.
+#' Use \code{\link{io_supported}} to check support for a file or data type.
 #' 
 #' @param file  filename (character or \code{filename::filename}),
 #'              a readable text-mode connection (for some types),
@@ -13,6 +13,27 @@
 #' @param ...   other arguments passed to the underlying function
 #' @return a data object (type depends on the underlying function)
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' data(cars);
+#'
+#' # write data to an RDS file
+#' qwrite(cars, "cars.rds");
+#' # write data to a CSV file
+#' qwrite(cars, "cars.csv");
+#' # infer output type based on the class of the cars object
+#' qwrite(cars, "cars.dfm", type=NA);
+#'
+#' # read data back in
+#' x1 <- qread("cars.rds");
+#' x2 <- qread("cars.csv");
+#' # specify the type explicitly
+#' x3 <- qread("cars.dfm", type="data.frame");
+#' 
+#' # read all files (with extension) in current directory
+#' xs <- qread(".");
+#' }
 #'
 qread <- function(file, type=NULL, ...) {
 	if (is.null(type)) {
@@ -33,7 +54,7 @@ qread <- function(file, type=NULL, ...) {
 #' If \code{type} is \code{NULL}, the file type is inferred from 
 #' the file extension. If \code{type} is \code{NA} or if the file extension is
 #' unavailable or unknown, \code{type} is inferred from \code{class(x)}.
-#' See \code{\link{qwrite_types}} for supported file or data types.
+#' Use \code{\link{io_supported}} to check support for a file or data type.
 #' 
 #' @param x     data object to write
 #' @param file  filename (character or \code{filename::filename}),
@@ -43,6 +64,19 @@ qread <- function(file, type=NULL, ...) {
 #' @param ...   other arguments passed to the underlying function
 #' @return a data object (object type depends on the underlying function)
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' data(cars);
+#'
+#' # write data to an HDF5 file, specifying the type explicitly
+#' # (requires rhdf5)
+#' qwrite(cars, "cars.dat", type="hd5f");
+#' # write data to a TSV file
+#' qwrite(cars, "cars.tsv");
+#' # infer output type based on the class of the cars object
+#' qwrite(as.matrix(cars), "cars.mtx", type=NA);
+#' }
 #'
 qwrite <- function(x, file, type=NULL, ...) {
 	if (is.null(type)) {
@@ -64,26 +98,6 @@ qwrite <- function(x, file, type=NULL, ...) {
 	UseMethod("qwrite", z)
 }
 
-#' Supported input data or file types
-#'
-#' This function returns the supported input data or file types.
-#'
-#' @export
-#'
-qread_types <- function() {
-	sub("^qread\\.", "", as.character(methods(qread)))
-}
-
-#' Supported output data or file types
-#'
-#' This function returns the supported output data or file types.
-#'
-#' @export
-#'
-qwrite_types <- function() {
-	sub("^qwrite\\.", "", as.character(methods(qwrite)))
-}
-
 #' @export
 qread.default <- function(file, type, ...) {
 	.qio_error(file, type)
@@ -92,6 +106,25 @@ qread.default <- function(file, type, ...) {
 #' @export
 qwrite.default <- function(x, file, type, ...) {
 	.qio_error(file, type)
+}
+
+#' Determine input-output support for data or file type
+#'
+#' This function returns whether a type is supported by
+#' \code{\link{qread}} or \code{\link{qwrite}}.
+#'
+#' @param type  data or file type
+#' @return list of logicals; \code{TRUE} if type is supported,
+#'         \code{FALSE} otherwise
+#' @export
+#' io_supported("rds");
+#'
+io_supported <- function(type) {
+	type <- tolower(type);
+	list(
+		qread = type %in% sub("^qread\\.", "", as.character(methods(qread))),
+		qwrite = type %in% sub("^qwrite\\.", "", as.character(methods(qwrite)))
+	)
 }
 
 .qio_error <- function(file, type) {
