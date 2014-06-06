@@ -1,5 +1,5 @@
 #' @export
-qread.h5 <- qread.hdf5 <- function(file, type, name="data", ...) {
+qread.hdf5 <- function(file, type, name="data", ...) {
 	require(rhdf5);
 
 	h5read(file, name, ...)	
@@ -15,3 +15,9 @@ qwrite.h5 <- qwrite.hdf5 <- function(x, file, type, name="data", ...) {
 
 	h5write(x, file, name, ...)	
 }
+
+#' @export
+qread.h5 <- qread.hdf5;
+
+#' @export
+qwrite.h5 <- qwrite.hdf5;
