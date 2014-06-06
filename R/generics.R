@@ -108,8 +108,8 @@ qwrite.default <- function(x, file, type, ...) {
 #' \code{\link{qread}} or \code{\link{qwrite}}.
 #'
 #' @param type  data or file type
-#' @return list of logicals; \code{TRUE} if type is supported,
-#'         \code{FALSE} otherwise
+#' @return a \code{data.frame} with logical entries;
+#'         \code{TRUE} if type is supported, \code{FALSE} otherwise
 #' @export
 #'
 #' @examples
