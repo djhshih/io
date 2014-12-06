@@ -10,10 +10,11 @@ Description: This package provides qread as a unified method for reading from
     types can be extended readily by defining new S3 methods. Further, plotting
     to screen, file, or both is streamlined by qdraw.
 Suggests:
+    filename,
     XML,
     rhdf5,
     yaml,
     jsonlite
-URL: https://bitbucket.org/dshih/io
-BugReports: https://bitbucket.org/dshih/io/issues
+URL: https://bitbucket.org/djhshih/io
+BugReports: https://bitbucket.org/djhshih/io/issues
 License: GPL (>= 3)
