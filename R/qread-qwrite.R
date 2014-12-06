@@ -62,6 +62,12 @@ qread <- function(file, type=NULL, ...) {
 #'              a readable text-mode connection (for some types),
 #'              or path to existing directory
 #' @param type  data or file type
+#' @param mkpath   whether to create parent directories
+#'                 (if they do not already exists)
+#' @param symlink  whether to create a symlink to file with a simplified
+#'                 filename (ignored if file is not a \code{filename} object);
+#'                 an existing file will not be overwritten but an existing
+#'                 symlink will be
 #' @param ...   other arguments passed to the underlying function
 #' @return a data object (object type depends on the underlying function)
 #' @export
@@ -76,13 +82,17 @@ qread <- function(file, type=NULL, ...) {
 #' qwrite(as.matrix(cars), "cars.mtx", type=NA)
 #' }
 #'
-qwrite <- function(x, file, type=NULL, ...) {
+qwrite <- function(x, file, type=NULL, mkpath=TRUE, symlink=TRUE, ...) {
+	if (mkpath) make_path(file);
 	.qwrite(
 		x,
 		if (inherits(file, "filename")) as.character(file) else file,
 		if (is.null(type)) .infer_file_type(file) else type,
 		...
-	)
+	);
+	if (symlink) .symlink_simplified(file);
+
+	invisible()
 }
 
 .qwrite <- function(x, file, type, ...) {
@@ -99,6 +109,30 @@ qwrite <- function(x, file, type=NULL, ...) {
 	}
 
 	UseMethod("qwrite", z)
+}
+
+# Create symlink to file with a simplified filename
+# @param file  a \code{filename} object
+.symlink_simplified <- function(file) {
+	if (inherits(file, "filename")) {
+		x <- as.character(file, simplify=FALSE);
+		y <- as.character(file, simplify=TRUE);
+		if (x != y) {
+			info <- Sys.readlink(y);
+			if (is.na(info)) {
+				# target does not exist: no preparation needed
+				file.symlink(x, y);
+			} else if (info == "") {
+				# target exists and it is not a symbolic link
+				warning("Cannot symlink ", x, " to ", y,
+					", because a file exists with the same name.");
+			} else {
+				# target exists as a symlink: remove it
+				file.remove(y);
+				file.symlink(x, y);
+			}
+		}
+	}
 }
 
 #' @method qread default
