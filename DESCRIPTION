@@ -9,7 +9,8 @@ Description: This package provides qread as a unified method for reading from
     files and qwrite for writing to files. Support for additional file or data
     types can be extended readily by defining new S3 methods. Further, plotting
     to screen, file, or both is streamlined by qdraw.
-Depends: filename
+Depends:
+    filename
 Suggests:
     XML,
     rhdf5,
