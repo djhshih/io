@@ -21,6 +21,12 @@
 #' @param aspect.ratio  ratio of width to height
 #' @param units  unit of plot dimension [default: "in"]
 #' @param res    bitmap resolution, used only by bitmap formats [default: 300]
+#' @param mkpath   whether to create parent directories
+#'                 (if they do not already exists)
+#' @param symlink  whether to create a symlink to file with a simplified
+#'                 filename (ignored if file is not a \code{filename} object);
+#'                 an existing file will not be overwritten but an existing
+#'                 symlink will be
 #' @param ...    other arguments passed to the plot device function
 #' @export
 #'
@@ -50,6 +56,7 @@ qdraw <- function(
 	file=NULL, device=getOption("plot.device"),
 	width=NULL, height=NULL,
 	aspect.ratio=NULL, units=NULL, res=NULL,
+	mkpath=TRUE, symlink=TRUE,
 	...
 ) {
 
@@ -73,6 +80,11 @@ qdraw <- function(
 			width <- height * aspect.ratio;
 		}
 	}
+
+	filename <- file;
+
+	# Create parent directories to file
+	if (!is.null(filename) && mkpath) filename::make_path(filename);
 
 	# Convert filename::filename to character
 	if (inherits(file, "filename")) file <- as.character(file);
@@ -148,6 +160,9 @@ qdraw <- function(
 	} else {
 		stop("Unknown plot output device type")
 	}
+
+	# Create symbolic link
+	if (!is.null(filename) && symlink) .symlink_simplified(filename);
 
 	invisible()
 }
