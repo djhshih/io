@@ -83,14 +83,18 @@ qread <- function(file, type=NULL, ...) {
 #' }
 #'
 qwrite <- function(x, file, type=NULL, mkpath=TRUE, symlink=TRUE, ...) {
-	if (mkpath) filename::make_path(file);
+	if (mkpath && (is.filename(file) || is.character(file))) {
+		filename::make_path(file);
+	}
 	.qwrite(
 		x,
 		if (inherits(file, "filename")) as.character(file) else file,
 		if (is.null(type)) .infer_file_type(file) else type,
 		...
 	);
-	if (symlink) .symlink_simplified(file);
+	if (symlink && (is.filename(file) || is.character(file))) {
+		.symlink_simplified(file);
+	}
 
 	invisible()
 }
