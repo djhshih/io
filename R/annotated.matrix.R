@@ -16,6 +16,7 @@ qread.annotated.matrix <- function(
 	# Extract meta information and data
 	meta <- data.frame(x[, annot.cols], check.names=check.names);
 	data <- as.matrix(x[, -annot.cols]);
+	rownames(data) <- meta[, 1];
 	
 	structure(list(meta=meta, data=data), class="annotated.matrix")
 }
