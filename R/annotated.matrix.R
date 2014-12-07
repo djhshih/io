@@ -2,11 +2,11 @@
 #' @method qread annotated.matrix
 #' @export
 qread.annotated.matrix <- function(
-	file, type, annot.cols=1, header=TRUE, sep="\t", comment.char="", quote="", check.names=FALSE, ...
+	file, type, annot.cols=1, header=TRUE, sep="\t", comment.char="", quote="", check.names=FALSE, stringsAsFactors=FALSE, ...
 ) {
 	x <- read.table(file,
 		header=header, sep=sep, comment.char=comment.char, quote=quote,
-		check.names=check.names, ...);
+		check.names=check.names, stringsAsFactors=stringsAsFactors, ...);
 
 	if (length(annot.cols) == 1) {
 		# Expand annot.cols into a vector
