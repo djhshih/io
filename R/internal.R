@@ -14,15 +14,3 @@
 
 	if (is.null(type)) NULL else tolower(type)
 }
-
-.is_compressed_file <- function(filename) {
-	if (!inherits(filename, "filename")) {
-		filename <- as.filename(filename);
-	}
-	ext <- filename$ext[length(filename$ext)];
-	if (ext == "gz" || ext == "bz" || ext == "xz") {
-		TRUE
-	} else {
-		FALSE
-	}
-}
