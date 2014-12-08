@@ -14,3 +14,12 @@
 
 	if (is.null(type)) NULL else tolower(type)
 }
+
+.qio_error <- function(file, type) {
+	if (missing(type)) {
+		stop("File type is not specified and could not be inferred from file: ",
+			as.character(file));
+	} else {
+		stop(sprintf("File type `%s` is not supported", type));
+	}
+}
