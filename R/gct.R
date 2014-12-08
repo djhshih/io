@@ -11,7 +11,7 @@ qread.gct <- function(file, type, ...) {
 	# dims[1] == number of pobes
 	# dims[2] == number of samples
 
-	d <- read.table(f, header=TRUE, sep=sep, quote="", comment="", na.strings="",
+	d <- read.table(f, header=TRUE, sep=sep, quote="", comment.char="", na.strings="",
 		colClasses=c("character", "character", rep("numeric", dims[2])),
 		nrows = dims[1], stringsAsFactors=FALSE);
 

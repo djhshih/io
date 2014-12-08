@@ -1,7 +1,7 @@
 # Create symlink to file with a simplified filename
 # @param file  a \code{filename} object
 .symlink_simplified <- function(file) {
-	if (inherits(file, "filename")) {
+	if (is.filename(file)) {
 		x <- as.character(file, simplify=FALSE);
 		y <- as.character(file, simplify=TRUE);
 		if (x != y) {

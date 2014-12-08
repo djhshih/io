@@ -13,6 +13,7 @@
 #' @param ...   other arguments passed to the underlying function
 #' @return a data object (type depends on the underlying function)
 #' @export
+#' @import filename
 #'
 #' @examples
 #' \dontrun{
@@ -34,7 +35,7 @@
 #'
 qread <- function(file, type=NULL, ...) {
 	.qread(
-		if (inherits(file, "filename")) as.character(file) else file,
+		if (is.filename(file)) as.character(file) else file,
 		if (is.null(type)) .infer_file_type(file) else type,
 		...
 	)
@@ -71,6 +72,7 @@ qread <- function(file, type=NULL, ...) {
 #' @param ...   other arguments passed to the underlying function
 #' @return a data object (object type depends on the underlying function)
 #' @export
+#' @import filename
 #'
 #' @examples
 #' \dontrun{
@@ -88,7 +90,7 @@ qwrite <- function(x, file, type=NULL, mkpath=TRUE, symlink=TRUE, ...) {
 	}
 	.qwrite(
 		x,
-		if (inherits(file, "filename")) as.character(file) else file,
+		if (is.filename(file)) as.character(file) else file,
 		if (is.null(type)) .infer_file_type(file) else type,
 		...
 	);

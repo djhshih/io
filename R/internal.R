@@ -1,6 +1,6 @@
 .infer_file_type <- function(filename) {
 	type <- NULL;
-	if (!inherits(filename, "filename")) {
+	if (!is.filename(filename)) {
 		filename <- as.filename(filename);
 	}
 	if (!is.null(filename$ext)) {

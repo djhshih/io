@@ -87,7 +87,7 @@ qdraw <- function(
 	if (!is.null(filename) && mkpath) filename::make_path(filename);
 
 	# Convert filename::filename to character
-	if (inherits(file, "filename")) file <- as.character(file);
+	if (is.filename(file)) file <- as.character(file);
 
 	# Infer the device
 	if (is.null(device)) {

@@ -8,7 +8,7 @@
 
 	# open conneciton to compressed file, dispatch, and clean up
 	f <- .infer_open_method(type)(as.character(file), "rt");
-	x <- qread(f, .infer_file_type(filename::trim_ext(file)), ...);
+	x <- qread(f, .infer_file_type(trim_ext(file)), ...);
 	close(f);
 
 	x
@@ -24,7 +24,7 @@
 
 	# open conneciton to compressed file, dispatch, and clean up
 	f <- .infer_open_method(type)(as.character(file), "wt");
-	qwrite(x, f, .infer_file_type(filename::trim_ext(file)), ...);
+	qwrite(x, f, .infer_file_type(trim_ext(file)), ...);
 	close(f);
 }
 
