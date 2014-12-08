@@ -5,9 +5,9 @@
 #' To send the plot to screen, set \code{device} to NA (default).
 #' Optionally, to print the plot on screen to a file, specify \code{file}.
 #'
-#' If \code{device} is \code{NULL}, the plot will be sent to the
+#' If \code{device} is \code{NULL}, the plot will be sent directly to the
 #' the specified \code{file} using a printing device inferred from the file 
-#' extension.
+#' extension (no graphical window will open).
 #'
 #' Set the global option \code{plot.device} to affect multiple plots.
 #' Graphical parameters including \code{width}, \code{height}, \code{res},
@@ -39,7 +39,7 @@
 #' # Enable automatic plot format inference
 #' options(plot.device=NULL)
 #'
-#' # Plot directly to file (format is inferred)
+#' # Plot directly to file (format is inferred from filename extension)
 #' qdraw(plot(1:10), "plot.pdf")
 #'
 #' # Plot to screen, then print to file (display will not be closed)
