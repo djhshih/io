@@ -5,7 +5,7 @@ qread.list <- function(file, type, ...) {
 	if (ncol(d) != 2) {
 		stop("File is not in list format (key=value)")
 	}
-	x <- .df_to_list(d);
+	x <- .kvdf_to_named_list(d);
 
 	x
 }
@@ -56,7 +56,7 @@ qwrite.lst <- function(x, file, type, ...) {
 	qwrite.list(x, file)
 }
 
-.df_to_list <- function(d) {
+.kvdf_to_named_list <- function(d) {
 	x <- d[,2];
 	names(x) <- d[,1];
 
