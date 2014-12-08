@@ -1,4 +1,4 @@
-#' Draw to a plot device
+#' Draw plot
 #'
 #' This funtion draws a plot to screen, a file, or both.
 #'
