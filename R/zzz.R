@@ -9,7 +9,7 @@
 	);
 	options(plot=opts);
 
-	if (!interactive() || identical(options("device"), pdf)) {
+	if (!interactive() || identical(getOption("device"), pdf)) {
 		# Either the current session is not interactive or a graphical
 		# screen cannot be open; therefore, print directly to inferred device
 		# (R sets the device to pdf if no graphical screen can be opened)
