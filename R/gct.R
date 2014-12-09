@@ -2,11 +2,18 @@
 #' @export
 qread.gct <- function(file, type, ...) {
 	sep <- "\t";
-	if (is.character(file)) f <- base::file(file, "rt");
+
+	if (is.character(file)) {
+		f <- base::file(file, "rt");
+	} else {
+		f <- file;
+	}
+
 	if (scan(f, character(), nlines=1, quiet=TRUE) != "#1.2") {
 		close(f);
 		stop("Input file is not in GCT v1.2 format");
 	}
+
 	dims <- scan(f, integer(), nlines=1, sep=sep, quiet=TRUE);
 	# dims[1] == number of pobes
 	# dims[2] == number of samples
@@ -15,7 +22,9 @@ qread.gct <- function(file, type, ...) {
 		colClasses=c("character", "character", rep("numeric", dims[2])),
 		nrows = dims[1], stringsAsFactors=FALSE);
 
-	close(f);
+	if (is.character(file)) {
+		close(f);
+	}
 
 	meta <- d[, 1:2];
 	data <- d[, 3:ncol(d)];
@@ -39,7 +48,11 @@ qwrite.gct <- function(x, file, type, ...) {
 		stop("x is not a matrix or an annotated matrix");
 	}
 
-	if (is.character(file)) f <- base::file(file, "wt");
+	if (is.character(file)) {
+		f <- base::file(file, "wt");
+	} else {
+		f <- file;
+	}
 
 	# write preamble metadata
 	writeLines(c("#1.2", paste(as.character(dim(data)), collapse=sep)), f);
@@ -49,5 +62,5 @@ qwrite.gct <- function(x, file, type, ...) {
 	write.table(d, f, row.names=FALSE, col.names=TRUE, sep=sep,
 		quote=FALSE, na="");
 
-	close(f);
+	if (is.character(file)) close(f);
 }
