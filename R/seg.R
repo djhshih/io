@@ -1,12 +1,29 @@
 #' @method qread seg
 #' @export
 qread.seg <- function(file, type, ...) {
-	header <- scan(file, character(), nlines=1, comment.char="#", quiet=TRUE);
+
+	# open a file connection
+	if (is.character(file)) {
+		f <- base::file(file, "rt");
+	} else {
+		f <- file;
+	}
+
+	header <- scan(f, character(), nlines=1, comment.char="#", quiet=TRUE);
+
+	# continue reading the file connection
 	# assume first four columns are:
 	# name (character), chromosome (character), start (integer), end (integer)
-	read.table(file, sep="\t", header=TRUE,
+	x <- read.table(f, sep="\t", header=FALSE,
 		colClasses=c("character", "character", "integer", "integer",
-			rep("numeric", length(header)-4)), ...)
+			rep("numeric", length(header)-4)), ...);
+	colnames(x) <- header;
+
+	if (is.character(file)) {
+		close(f);
+	}
+
+	x
 }
 
 #' @method qwrite seg
