@@ -7,7 +7,7 @@
 	}
 
 	# open conneciton to compressed file, dispatch, and clean up
-	f <- .infer_open_method(type)(as.character(file), "rt");
+	f <- .infer_open_method(type)(as.character(file), open="rt");
 	x <- qread(f, .infer_file_type(trim_ext(file)), ...);
 	close(f);
 
@@ -35,6 +35,15 @@
 		bzfile
 	} else if (type == "xz") {
 		xzfile
+	} else if (type == "zip") {
+		function(description, open, filename=NULL) {
+			if (is.null(filename)) {
+				# obtain the name of the first file
+				filenames <- unzip(description, list=TRUE)
+				filename <- filenames$Name[1];
+			}
+			unz(description, filename=filename, open=open)
+		}
 	}
 }
 
@@ -61,4 +70,12 @@ qread.xz <- .read_compressed;
 #' @method qwrite xz
 #' @export
 qwrite.xz <- .write_compressed;
+
+#' @method qread zip
+#' @export
+qread.zip <- .read_compressed;
+
+#' @method qwrite zip
+#' @export
+qwrite.zip <- .write_compressed;
 
