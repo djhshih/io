@@ -55,6 +55,7 @@ qwrite <- function(x, file, type=NULL, mkpath=TRUE, symlink=TRUE, ...) {
 	# prioritize the class of the object to be written
 	z <- NA;
 	if (is.null(type) || is.na(type)) {
+		# infer file type from the class of the object to be written
 		class(z) <- class(x);
 	} else {
 		# use specified/inferred type, with `class(x)` as fallback
