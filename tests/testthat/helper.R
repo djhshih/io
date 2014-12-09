@@ -17,14 +17,21 @@ test_read_write_read <- function(infile) {
 
 	test_that("read-and-write does not change file", {
 		outlines <- readLines(outfile);
-		expect_equal(inlines, outlines)	
+		expect_equal(inlines, outlines);
 	});
 
 	test_that("write-and-read chain does not change data", {
-		expect_equal(x, y)
+		expect_equal(x, y);
 	});
 
-	test_that("read-and-write with text connection does not change content", {
+	test_that("read from text connection does not change context", {
+		conn <- textConnection(inlines, "rt");
+		z <- qread(conn, type=ext);
+		close(conn);
+		expect_equal(x, z);
+	});
+
+	test_that("write to text connection does not change content", {
 		textlines <- character();
 		conn <- textConnection("textlines", "wt", local=TRUE);
 		# type has to be specified since c2 is a connection (no file extension!)
@@ -32,5 +39,4 @@ test_read_write_read <- function(infile) {
 		close(conn);
 		expect_equal(inlines, textlines);
 	});
-
 }
