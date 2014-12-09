@@ -1,7 +1,7 @@
 ID	chrom	loc.start	loc.end	num.mark	seg.mean
 s1	1	5	76	4	-0.7
 s1	1	76	162	8	-0.1
-s1	2	1	16	6	-2.0
+s1	2	1	16	6	-2.9
 s1	2	16	17	4	-0.1
 s2	1	1	171	6	-0.7
 s2	1	171	179	5	0.1
