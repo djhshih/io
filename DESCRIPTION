@@ -10,7 +10,7 @@ Description: One function to read files. One function to write files. One
     and directory structure creation. Spend less time on managing inputs and
     outputs; spend more time on data analysis.
 Depends:
-    filename,
+    filenamer,
     stringr
 Suggests:
     XML,

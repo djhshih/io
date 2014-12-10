@@ -10,10 +10,10 @@ in a unified way:
 Several file formats and data types can be read using `qread` and written using
 `qwrite`. Through unit tests, we ensure that a file written by `qwrite` can be read by `qread`; futher, a subsequent `qwrite` will produce an identical file as the original.
 
-File formats are automatically inferred from filename extensions or R object
-object types. With the `filename` package, output files can be automatically
+File formats are automatically inferred from file extensions or R object
+object types. With the `filenamer` package, output files can be automatically
 organized into directories with time stamps and symbolically linked to the base
-directory (see the `filename` package for details).
+directory (see the `filenamer` package for details).
 
 Say *no* to generic file extensions. Say *yes* to standardized file formats.
 
@@ -109,7 +109,7 @@ package itself*. Simply fill in the blank:
 Replace `EXTENSION` with the file extension of the new format, and complete
 the implementation details. Then, you use `qread` and `qwrite` just as you
 would any currently supported format and benefit from the features of
-`io` and `filename`.
+`io` and `filenamer`.
 
 And if you have not done your good deed of the day yet, write a test file
 using `qwrite`, read the data back in using `qread`, ensure the new file

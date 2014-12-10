@@ -6,14 +6,14 @@
 #' the file extension.
 #' Use \code{\link{io_supported}} to check support for a file or data type.
 #' 
-#' @param file  filename (character or \code{filename::filename}),
+#' @param file  file name (character or \code{filenamer::filename}),
 #'              a readable text-mode connection (for some types),
 #'              or path to existing directory
 #' @param type  data or file type
 #' @param ...   other arguments passed to the underlying function
 #' @return a data object (type depends on the underlying function)
 #' @export
-#' @import filename
+#' @import filenamer
 #'
 #' @examples
 #' \dontrun{

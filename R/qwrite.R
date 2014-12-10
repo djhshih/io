@@ -8,20 +8,20 @@
 #' Use \code{\link{io_supported}} to check support for a file or data type.
 #' 
 #' @param x     data object to write
-#' @param file  filename (character or \code{filename::filename}),
+#' @param file  filename (character or \code{filenamer::filename}),
 #'              a readable text-mode connection (for some types),
 #'              or path to existing directory
 #' @param type  data or file type
 #' @param mkpath   whether to create parent directories
 #'                 (if they do not already exists)
 #' @param symlink  whether to create a symlink to file with a simplified
-#'                 filename (ignored if file is not a \code{filename} object);
+#'                 file name (ignored if file is not a \code{filename} object);
 #'                 an existing file will not be overwritten but an existing
 #'                 symlink will be
 #' @param ...   other arguments passed to the underlying function
 #' @return a data object (object type depends on the underlying function)
 #' @export
-#' @import filename
+#' @import filenamer
 #'
 #' @examples
 #' \dontrun{
@@ -35,7 +35,7 @@
 #'
 qwrite <- function(x, file, type=NULL, mkpath=TRUE, symlink=TRUE, ...) {
 	if (mkpath && (is.filename(file) || is.character(file))) {
-		filename::make_path(file);
+		filenamer::make_path(file);
 	}
 	.qwrite(
 		x,

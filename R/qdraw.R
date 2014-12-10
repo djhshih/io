@@ -84,9 +84,9 @@ qdraw <- function(
 	filename <- file;
 
 	# Create parent directories to file
-	if (!is.null(filename) && mkpath) filename::make_path(filename);
+	if (!is.null(filename) && mkpath) filenamer::make_path(filename);
 
-	# Convert filename::filename to character
+	# Convert filenamer::filename to character
 	if (is.filename(file)) file <- as.character(file);
 
 	# Infer the device
