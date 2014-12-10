@@ -1,7 +1,7 @@
 # README #
 
 `io` is an R package for reading from, writing to, and plotting to files 
-in a simple, unified way:
+in a unified way:
 
 - **One** function for reading from files: `qread`
 - **One** function for writing to files: `qwrite`
@@ -11,8 +11,9 @@ Several file formats and data types can be read using `qread` and written using
 `qwrite`. Through unit tests, we ensure that a file written by `qwrite` can be read by `qread`; futher, a subsequent `qwrite` will produce an identical file as the original.
 
 File formats are automatically inferred from filename extensions or R object
-object types. With the `filename` package, output files can be automatically organized into directories with time stamps and symbolically linked.
-(See the `filename` package for details.)
+object types. With the `filename` package, output files can be automatically
+organized into directories with time stamps and symbolically linked to the base
+directory (see the `filename` package for details).
 
 Say *no* to generic file extensions. Say *yes* to standardized file formats.
 
@@ -23,7 +24,7 @@ Say *no* to generic file extensions. Say *yes* to standardized file formats.
 
 ### Build ###
 
-Clone the repository, build the documentation with roxygen2, then install.
+Clone the repository, build the documentation with `roxygen2`, then install.
 
     $ git clone https://bitbucket.org/djhshih/io.git
     $ cd io
@@ -38,11 +39,10 @@ Clone the repository, build the documentation with roxygen2, then install.
 ### Usage ###
 
 Load the library and use `qwrite` to write data and `qread` to read data.
+Output type is inferred automatically from the file extension.
 
     library(io)
     data(cars)
-    
-Output type is inferred automatically from the file extension.
 
     qwrite(cars, "cars.rds")
     qwrite(cars, "cars.csv")
@@ -52,13 +52,13 @@ Input type is also inferred automatically.
     cars_rds <- qread("cars.rds")
     cars_csv <- qread("cars.csv")
     
-RDS format preserves the R object.
+The RDS format preserves the R object.
 
     identical(cars_rds, cars)
     ## TRUE
     
-CSV format does not preserve the R object (but it may be more easily read by 
-other programs).
+The CSV format does not preserve the R object (but it may be more easily 
+read by an external programs).
 
     identical(cars_csv, cars)
     ## FALSE
@@ -68,8 +68,8 @@ underlying `read.table` function.
 
     str(cars_csv)
 
-For sharing data with other programs, consider using hdf5 (binary) or yaml
-(text).
+For sharing data with other programs, consider using HDF5 (binary) or YAML
+(text) format.
     
 Supports for other formats are available via optional dependencies:
 
@@ -84,6 +84,10 @@ the specified format).
     qdraw(plot_cars(), "cars.pdf")
     qdraw(plot_cars(), "cars.png")
     qdraw(plot_cars(), "cars.svg")
+
+As shown, we change the output format by simply changing the extension.
+We no longer manually call initilization or finalization functions,
+nor do we worry about extension and format mismatch for our output files.
 
 See `?io`.
 
@@ -108,7 +112,7 @@ would any currently supported format and benefit from the features of
 `io` and `filename`.
 
 And if you have not done your good deed of the day yet, write a test file
-using `qwrite`, read the data back in using `qread`, ensure the new output
-file by another `qwrite` is the same as the original test file, and kindly
+using `qwrite`, read the data back in using `qread`, ensure the new file
+outputted by another `qwrite` is the same as the original test file, and kindly
 send us a pull request to contribute to the package.
 
