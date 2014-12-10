@@ -5,10 +5,10 @@ Version: 0.2
 Date: 2014-12-07
 Author: David JH Shih
 Maintainer: David JH Shih <djh.shih@gmail.com>
-Description: This package provides qread as a unified method for reading from
-    files and qwrite for writing to files. Support for additional file or data
-    types can be extended readily by defining new S3 methods. Further, plotting
-    to screen, file, or both is streamlined by qdraw.
+Description: One function to read files. One function to write files. One
+    function to direct plots to screen or file. Automatic file format inference
+    and directory structure creation. Spend less time on managing inputs and
+    outputs; spend more time on data analysis.
 Depends:
     filename,
     stringr
