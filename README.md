@@ -3,16 +3,18 @@
 `io` is an R package for reading from, writing to, and plotting to files 
 in a simple, unified way:
 
-* One function for reading from files: `qread`
-* One function for writing to files: `qwrite`
-* One function for plotting to screen or file: `qdraw`
+- **One** function for reading from files: `qread`
+- **One** function for writing to files: `qwrite`
+- **One** function for plotting to screen or file: `qdraw`
 
 Several file formats and data types can be read using `qread` and written using
-`qwrite`. Through unit tests, we guarantee that a file written by `qwrite` can be read by `qread`; futher, a subsequent `qwrite` will produce an identical file as the original.
+`qwrite`. Through unit tests, we ensure that a file written by `qwrite` can be read by `qread`; futher, a subsequent `qwrite` will produce an identical file as the original.
 
 File formats are automatically inferred from filename extensions or R object
 object types. With the `filename` package, output files can be automatically organized into directories with time stamps and symbolically linked.
 (See the `filename` package for details.)
+
+Say *no* to generic file extensions. Say *yes* to standardized file formats.
 
 ### Dependencies ###
 
@@ -84,3 +86,29 @@ the specified format).
     qdraw(plot_cars(), "cars.svg")
 
 See `?io`.
+
+### Extension ###
+
+Owing to R's S3 class system, it is trivial to extend `io` with
+read and write functions for additional formats, *without modifying the
+package itself*. Simply fill in the blank:
+
+    qread.EXTENSION <- function(file, type, ...) {
+      ## BLANK: read data from `file` to `x`
+	    x
+    }
+
+    qwrite.EXTENSION <- function(x, file, type, ...) {
+      ## BLANK: write data from `x` to `file`
+    }
+
+Replace `EXTENSION` with the file extension of the new format, and complete
+the implementation details. Then, you use `qread` and `qwrite` just as you
+would any currently supported format and benefit from the features of
+`io` and `filename`.
+
+And if you have not done your good deed of the day yet, write a test file
+using `qwrite`, read the data back in using `qread`, ensure the new output
+file by another `qwrite` is the same as the original test file, and kindly
+send us a pull request to contribute to the package.
+
