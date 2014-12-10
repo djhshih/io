@@ -1,4 +1,5 @@
 #' @method qread ini
+#' @import stringr
 #' @export
 qread.ini <- function(file, type, ...) {
 

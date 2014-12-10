@@ -10,14 +10,14 @@ Description: This package provides qread as a unified method for reading from
     types can be extended readily by defining new S3 methods. Further, plotting
     to screen, file, or both is streamlined by qdraw.
 Depends:
-    filename
+    filename,
+    stringr
 Suggests:
     XML,
     rhdf5,
     yaml,
     jsonlite,
     testthat,
-    stringr
 URL: https://bitbucket.org/djhshih/io
 BugReports: https://bitbucket.org/djhshih/io/issues
 License: GPL (>= 3)
