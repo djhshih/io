@@ -8,11 +8,16 @@ in a unified way:
 - **One** function for plotting to screen or file: `qdraw`
 
 Several file formats and data types can be read using `qread` and written using
-`qwrite`. Through unit tests, we ensure that a file written by `qwrite` can be read by `qread`; futher, a subsequent `qwrite` will produce an identical file as the original.
+`qwrite`. Through unit tests, we ensure that a file written by `qwrite` can be
+read by `qread`; futher, a subsequent `qwrite` will produce an identical file
+as the original.
 
 File formats are automatically inferred from file extensions or R object
-object types. With the `filenamer` package, output files can be automatically
-organized into directories with time stamps and symbolically linked to the base
+object types. `qread` handles `gzip`, `bzip2`, or `xz` compressed files and 
+can iteratively read all files in a directory. `qwrite` creates directory structure for output files.
+
+With the `filenamer` package, output files can also be automatically organized
+into directories with time stamps and symbolically linked to the base
 directory (see the `filenamer` package for details).
 
 Say *no* to generic file extensions. Say *yes* to standardized file formats.
@@ -90,7 +95,8 @@ the specified format).
 
 As shown, we change the output format by simply changing the extension.
 We no longer manually call initilization or finalization functions,
-nor do we worry about extension and format mismatch for our output files.
+nor do we worry about the possibility of extension and format mismatch for 
+our output files.
 
 See `?io`.
 
