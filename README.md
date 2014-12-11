@@ -68,8 +68,11 @@ underlying `read.table` function.
 
     str(cars_csv)
 
-For sharing data with other programs, consider using HDF5 (binary) or YAML
-(text) format.
+To share data with other programs, consider using HDF5 (binary) or YAML
+(text) format. For the HDF5 format, attributes are normally stripped from
+R objects. `qwrite` ensures that `names` and `dimnames` are saved to and loaded 
+from HDF5 files. To avoid data loss, you should export only objects of 
+`vector`, `matrix`, `data.frame` or `array` without additional attributes.
     
 Supports for other formats are available via optional dependencies:
 
