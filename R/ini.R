@@ -12,12 +12,12 @@ qread.ini <- function(file, type, ...) {
 	for (line in inlines) {
 
 		# strip whitespace from ends
-		ln <- str_trim(line);
+		ln <- stringr::str_trim(line);
 
-		if (str_length(ln) == 0) next;
+		if (stringr::str_length(ln) == 0) next;
 
 		# attempt to match section
-		m <- str_match(ln, "^\\[(.+)\\]$")[,2];
+		m <- stringr::str_match(ln, "^\\[(.+)\\]$")[,2];
 		if (!is.na(m)) {
 			# finalize and add last section
 			if (length(section.wrap) > 0) {
@@ -32,7 +32,7 @@ qread.ini <- function(file, type, ...) {
 		}
 		
 		# attempt to match key-value entry
-		m <- str_match(ln, "^(.+)\\s*=\\s*\"?(.+)\"?$");
+		m <- stringr::str_match(ln, "^(.+)\\s*=\\s*\"?(.+)\"?$");
 		if (!is.na(m[,1])) {
 			# create key-value pair
 			kvp <- list(m[,3]);

@@ -7,17 +7,17 @@ Author: David J. H. Shih
 Maintainer: David J. H. Shih <djh.shih@gmail.com>
 Description: One function to read files. One function to write files. One
     function to direct plots to screen or file. Automatic file format inference
-    and directory structure creation. Spend less time on managing inputs and
-    outputs; spend more time on data analysis.
-Depends:
-    filenamer,
+    and directory structure creation.
+Imports:
     stringr
+Depends:
+    filenamer
 Suggests:
     XML,
     rhdf5,
     yaml,
     jsonlite,
-    testthat,
+    testthat
 URL: https://bitbucket.org/djhshih/io
 BugReports: https://bitbucket.org/djhshih/io/issues
 License: GPL (>= 3)

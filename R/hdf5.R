@@ -1,27 +1,28 @@
 #' @method qread hdf5
 #' @export
 qread.hdf5 <- function(file, type, ...) {
-	require(rhdf5);
-	if (!is.character(file)) stop("file must be a filename [character vector]");
-	H5close();
+	.check_package("rhdf5")
 
-	vars <- h5ls(file)$name;
+	if (!is.character(file)) stop("file must be a filename [character vector]");
+	rhdf5::H5close();
+
+	vars <- rhdf5::h5ls(file)$name;
 	if (
 		! "author" %in% vars ||
-		! "io::qwrite" %in% h5read(file, name="author")
+		! "io::qwrite" %in% rhdf5::h5read(file, name="author")
 	) {
 		# file not written by qwrite: just read it as a flat list
 		# TODO reconstruct group hierarchy
 		x <- lapply(vars,
 			function(name) {
-				h5read(file, name=name, ...)
+				rhdf5::h5read(file, name=name, ...)
 			}
 		);
 		names(x) <- vars;
 	} else {
 		if (!all(c("type", "data") %in% vars)) stop("HDF5 file is incomplete");
 
-		type <- h5read(file, name="type", ...);
+		type <- rhdf5::h5read(file, name="type", ...);
 
 		if (type == "vector") {
 			x <- .read_hdf5_vector(file, vars);
@@ -32,37 +33,37 @@ qread.hdf5 <- function(file, type, ...) {
 		}
 	}
 
-	H5close();
+	rhdf5::H5close();
 
 	x
 }
 
 .read_hdf5_vector <- function(file, vars) {
-	x <- h5read(file, name="data");
+	x <- rhdf5::h5read(file, name="data");
 	if ("names" %in% vars) {
-		names(x) <- h5read(file, name="names");
+		names(x) <- rhdf5::h5read(file, name="names");
 	}
 	# use c() to return a vector (instead of an array)
 	c(x)
 }
 
 .read_hdf5_matrix <- function(file, vars) {
-	x <- h5read(file, name="data");
+	x <- rhdf5::h5read(file, name="data");
 	if ("dimnames" %in% vars) {
-		dimnames(x) <- h5read(file, name="dimnames");
+		dimnames(x) <- rhdf5::h5read(file, name="dimnames");
 	}
 	x
 }
 
 .read_hdf5_data.frame <- function(file, vars) {
-	x <- h5read(file, name="data");
+	x <- rhdf5::h5read(file, name="data");
 	if ("dimnames" %in% vars) {
-		dimnames(x) <- h5read(file, name="dimnames");
+		dimnames(x) <- rhdf5::h5read(file, name="dimnames");
 	}
 	if ("factors" %in% vars) {
-		factors <- h5read(file, name="factors");
+		factors <- rhdf5::h5read(file, name="factors");
 		for (fa in factors) {
-			lev <- h5read(file, name=paste("levels", fa, sep="_"));
+			lev <- rhdf5::h5read(file, name=paste("levels", fa, sep="_"));
 			x[, fa] <- factor(x[, fa], labels=lev);
 		}
 	}
@@ -72,14 +73,15 @@ qread.hdf5 <- function(file, type, ...) {
 #' @method qwrite hdf5
 #' @export
 qwrite.hdf5 <- function(x, file, type, force=FALSE, ...) {
-	require(rhdf5);
+	.check_package("rhdf5");
+
 	if (!is.character(file)) stop("file must be a file name [character vector]");
-	H5close();
+	rhdf5::H5close();
 
 	if (file.exists(file)) {
 		file.remove(file);
 	}
-	h5createFile(file);
+	rhdf5::h5createFile(file);
 
 	type.i <- which(unlist(lapply(hdf5.supported.types, function(type) inherits(x, type))));
 	# handle the special case for vectors
@@ -89,7 +91,7 @@ qwrite.hdf5 <- function(x, file, type, force=FALSE, ...) {
 	}
 	if (length(type.i) == 0) {
 		if (force) {
-			h5save(x, file=file);
+			rhdf5::h5save(x, file=file);
 		} else {
 			stop("writting ", class(x), " to HDF5 format is not supported; ",
 				"set force=TRUE to write to HDF5 format anyway ",
@@ -106,53 +108,53 @@ qwrite.hdf5 <- function(x, file, type, force=FALSE, ...) {
 		} else if (type == "data.frame") {
 			.write_hdf5_data.frame(x, file);
 		}
-		h5write("io::qwrite", file, "author");
+		rhdf5::h5write("io::qwrite", file, "author");
 	}
 
-	H5close();
+	rhdf5::H5close();
 }
 
 hdf5.supported.types <- c("data.frame", "matrix", "vector", "array");
 
 .write_hdf5_vector <- function(x, file) {
-	h5write("vector", file, "type");
-	h5write(x, file, "data");
+	rhdf5::h5write("vector", file, "type");
+	rhdf5::h5write(x, file, "data");
 	if (!is.null(names(x))) {
-		h5write(names(x), file, "names");
+		rhdf5::h5write(names(x), file, "names");
 	}
 }
 
 .write_hdf5_matrix <- function(x, file) {
-	h5write("matrix", file, "type");
-	h5write(x, file, "data");
+	rhdf5::h5write("matrix", file, "type");
+	rhdf5::h5write(x, file, "data");
 	if (!is.null(dimnames(x))) {
-		h5write(dimnames(x), file, "dimnames");
+		rhdf5::h5write(dimnames(x), file, "dimnames");
 	}
 }
 
 .write_hdf5_array <- function(x, file) {
-	h5write("array", file, "type");
-	h5write(x, file, "data");
+	rhdf5::h5write("array", file, "type");
+	rhdf5::h5write(x, file, "data");
 	if (!is.null(dimnames(x))) {
-		h5write(dimnames(x), file, "dimnames");
+		rhdf5::h5write(dimnames(x), file, "dimnames");
 	}
 }
 
 .write_hdf5_data.frame <- function(x, file) {
-	h5write("data.frame", file, "type");
-	h5write(x, file, "data");
+	rhdf5::h5write("data.frame", file, "type");
+	rhdf5::h5write(x, file, "data");
 	if (!is.null(dimnames(x))) {
-		h5write(dimnames(x), file, "dimnames");
+		rhdf5::h5write(dimnames(x), file, "dimnames");
 	}
 	vars <- colnames(x);
 	factors <- NULL;
 	for (v in vars) {
 		if (is.factor(x[, v])) {
 			factors <- c(factors, v);
-			h5write(levels(x[, v]), file, paste("levels", v, sep="_"));
+			rhdf5::h5write(levels(x[, v]), file, paste("levels", v, sep="_"));
 		}
 	}
-	h5write(factors, file, "factors");
+	rhdf5::h5write(factors, file, "factors");
 }
 
 

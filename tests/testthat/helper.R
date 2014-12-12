@@ -7,6 +7,8 @@ noncomparable.formats <- c("xml")
 # exempt some of the externally implemeneted formats from connection tests
 conn.exempt.formats <- union(c("xml", "json"), binary.formats);
 
+suggested.packages <- list(xml="XML", hdf5="rhdf5", yaml="yaml", json="jsonlite");
+
 # read an input file, write it to a temporary file
 # and test that the files are the same;
 # write a data object to file, read it back in
@@ -14,6 +16,13 @@ conn.exempt.formats <- union(c("xml", "json"), binary.formats);
 test_read_write_read <- function(infile) {
 
 	ext <- as.filename(infile)$ext;
+
+	if (ext %in% names(suggested.packages)) {
+		if (!requireNamespace(suggested.packages[[ext]], quietly=TRUE)) {
+			# optional depedency is missing: skip test
+			return(invisible());
+		}
+	}
 
 	outfile <- tempfile("test-out", fileext=paste(".", ext, sep=""));
 
@@ -35,13 +44,13 @@ test_read_write_read <- function(infile) {
 
 	if (ext %in% noncomparable.formats) {
 
-		test_that("write-and-read chain does not change data (printed)", {
+		test_that("write-and-read does not change data (printed)", {
 			expect_equal(capture.output(print(x)), capture.output(print(y)));
 		});
 
 	} else {
 
-		test_that("write-and-read chain does not change data", {
+		test_that("write-and-read does not change data", {
 			expect_equal(x, y);
 		});
 
@@ -66,4 +75,6 @@ test_read_write_read <- function(infile) {
 		});
 
 	}
+
+	file.remove(outfile);
 }
