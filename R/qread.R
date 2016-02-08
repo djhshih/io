@@ -42,9 +42,17 @@ qread <- function(file, type=NULL, ...) {
 }
 
 .qread <- function(file, type, ...) {
+
 	# Create a stub variable with the appropriate type
-	z <- NA;
-	class(z) <- type;
+	z <- switch(type,
+		matrix = matrix(),
+		list = list(),
+		# default
+		{
+			z <- NA; class(z) <- type;
+			z
+		}
+	);
 	
 	UseMethod("qread", z)
 }
