@@ -43,7 +43,15 @@ qread <- function(file, type=NULL, ...) {
 		# NB  The braces {} in the pattern need not be matched... (fix?)
 		env.pattern <- "\\$\\{?([a-zA-Z0-9_]+)\\}?";
 		locss <- str_locate_all(file, env.pattern);
-		var.namess <- lapply(str_match_all(file, env.pattern), function(x) x[, 2]);
+		var.namess <- lapply(str_match_all(file, env.pattern),
+			function(x) {
+				if (length(x) > 0) {
+					x[, 2]
+				} else {
+					NULL
+				}
+			}
+		);
 		file <- mapply(
 			function(f, locs, var.names) {
 				# successively substitute environmental variable name with value
