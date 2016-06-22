@@ -1,9 +1,9 @@
 #' @method qread numeric
 #' @export
-qread.numeric <- qread.character <- qread.vector <- function(
-	file, type, column=1, ...
+qread.vector <- function(
+	file, type, column=1, class=NA, ...
 ) {
-	read.table(file, header=FALSE, ...)[,column]
+	read.table(file, header=FALSE, stringsAsFactors=FALSE, colClasses=class, ...)[,column]
 }
 
 #' @method qwrite numeric
@@ -36,7 +36,9 @@ qwrite.vtr <- function(x, file, type, ...) {
 
 #' @method qread numeric
 #' @export
-qread.numeric <- qread.vector;
+qread.numeric <- function(file, type, class="numeric", ...) {
+	qread.vector(file, type, class=class, ...)
+}
 
 #' @method qwrite numeric
 #' @export
@@ -68,7 +70,9 @@ qwrite.double <- qwrite.vector;
 
 #' @method qread character
 #' @export
-qread.character <- qread.vector;
+qread.character <- function(file, type, class="character", ...) {
+	qread.vector(file, type, class=class, ...)
+}
 
 #' @method qwrite character
 #' @export
