@@ -56,12 +56,10 @@ qread.vcf <- function(file, type, single.sample=FALSE, ...) {
 
 	meta <- list();
 
-	if (inherits(file, "connection")) {
-		f <- file;
-		close.file <- FALSE;
+	if (is.character(file)) {
+		f <- base::file(file, open="rt");
 	} else {
-		f <- base::file(file, open="r");
-		close.file <- TRUE;
+		f <- file;
 	}
 
 	# read first line
@@ -91,7 +89,7 @@ qread.vcf <- function(file, type, single.sample=FALSE, ...) {
 	x <- read.table(f, sep="\t", comment.char="", header=FALSE,
 		stringsAsFactors=FALSE, na.strings=".");
 
-	if (close.file) close(f);
+	if (is.character(file)) close(f);
 
 	colnames(x)[1:9] <- tolower(header)[1:(sample.col-1)];
 
@@ -118,6 +116,6 @@ qread.vcf <- function(file, type, single.sample=FALSE, ...) {
 
 #' @method qwrite vcf
 #' @export
-qwrite.vcf <- function(x, file, type, append=FALSE, ...) {
+qwrite.vcf <- function(x, file, type, ...) {
 	stop("Unsupported")
 }
