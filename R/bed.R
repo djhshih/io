@@ -92,5 +92,5 @@ qwrite.bed <- function(x, file, type, ...) {
 		# BED format specification
 		x$chromStart <- x$chromStart - 1;
 	}
-	write.table(x, sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE, na=".")
+	write.table(x, file, sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE, na=".")
 }
