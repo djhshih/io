@@ -222,8 +222,9 @@ qread.maf <- function(file, type, conform=TRUE, ...) {
 qwrite.maf <- function(x, file, type, ...) {
 	x <- maf_conform(x);
 
-	# TODO add check
-	cat(sprintf("#version %s\n", mat.version), file=file);
-	write.table(x, file,
-		quote=FALSE, sep="\t", row.names=FALSE, col.names=TRUE, ...)
+	cat(sprintf("#version %s\n", maf.version), file=file);
+	suppressWarnings(
+		write.table(x, file,
+			quote=FALSE, sep="\t", row.names=FALSE, col.names=TRUE, append=TRUE, ...)
+	)
 }
