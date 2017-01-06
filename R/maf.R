@@ -1,3 +1,4 @@
+# Mutation Annotation Format
 maf.version <- "2.4.1";
 
 maf.req.fields <- c(
@@ -126,6 +127,7 @@ maf.req.fields <- c(
 );
 maf.req.fields.lower <- tolower(maf.req.fields);
 
+
 # Can be NULL:
 maf.nullable.fields <- c(
 	"dbSNP_RS",
@@ -169,7 +171,7 @@ maf_conform <- function(x) {
 		}
 	}
 
-	# TODO check valid valids for other fields
+	# TODO check valid values for other fields
 
 	# convert variants on - strand, if any
 	neg.strand <- which(x$Strand == "-");
@@ -196,6 +198,43 @@ maf_conform <- function(x) {
 		# Match_Norm_Validation_Allele1
 		# Match_Norm_Validation_Allele2
 		# warning that additional fields may not be correct!
+	}
+
+	# convert fields with controlled vocabular to factors
+
+	x$Variant_Classification <- factor(x$Variant_Classification,
+		levels = c(
+			"Frame_Shift_Del", "Frame_Shift_Ins", "In_Frame_Del", "In_Frame_Ins",
+		 	"Missense_Mutation", "Nonsense_Mutation", "Silent", "Splice_Site",
+		 	"Translation_Start_Site", "Nonstop_Mutation", "3'UTR", "3'Flank", 
+			"5'UTR", "5'Flank", "IGR1" , "Intron", "RNA", "Targeted_Region"
+		)
+	);
+
+	x$Variant_Type <- factor(x$Variant_Type,
+		levels = c("SNP", "DNP", "TNP", "ONP", "INS", "DEL", "Consolidated")
+	);
+
+	x$Verification_Status <- factor(x$Verification_Status,
+		levels = c("Unknown", "Verified")
+	);
+
+	x$Validation_Status <- factor(x$Validation_Status,
+		levels = c("Untested", "Inconclusive", "Invalid", "Valid")
+	);
+
+	x$Mutation_Status <- factor(x$Mutation_Status,
+		levels = c("Unknown", "None", "Germline", "Somatic", "LOH", "Post-transcriptional modification")
+	);
+
+	# optimize the data.frame by converting select factor fields to factors
+	factor.fields <- c("Center", "Tumor_Sample_Barcode",
+		"Matched_Norm_Sample_Barcode", "Tumor_Sample_UUID", 
+		"Matched_Norm_Sample_UUID", "Sequencing_Phase", "Sequence_Source",
+		"Validation_Method", "Sequencer"
+	);
+	for (field in factor.fields) {
+		x[, field] <- factor(x[, field]);
 	}
 
 	x
