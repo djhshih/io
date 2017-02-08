@@ -66,11 +66,11 @@ qread.bed <- function(file, type, base=1, ...) {
 	}
 
 	if ("blockSizes" %in% colnames(x)) {
-		# TODO
+		x$blockSizes <- strsplit(x$blockSizes, ",", fixed=TRUE);
 	}
 
 	if ("blockStarts" %in% colnames(x)) {
-		# TODO
+		x$blockStarts <- strsplit(x$blockStarts, ",", fixed=TRUE);
 	}
 
 
@@ -85,12 +85,20 @@ qread.bed <- function(file, type, base=1, ...) {
 
 #' @method qwrite bed
 #' @export
-# @param base  coordinate system used in \code{x}: 0 or 1
+# attribute base: coordinate system used in \code{x}: 0 or 1
 qwrite.bed <- function(x, file, type, ...) {
+	stopifnot(attr(x, "base") != NULL);
 	if (attr(x, "base") == 1) {
 		# current coordinate is 1-based, convert to 0-based, as per 
 		# BED format specification
 		x$chromStart <- x$chromStart - 1;
+	}
+	if ("blockSizes" %in% colnames(x)) {
+		x$blockSizes <- lapply(x$blockSizes, paste, sep=",");
+	}
+
+	if ("blockStarts" %in% colnames(x)) {
+		x$blockStarts <- lapply(x$blockStarts, paste, sep=",");
 	}
 	write.table(x, file, sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE, na=".")
 }
