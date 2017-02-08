@@ -17,7 +17,8 @@ maf.req.fields <- c(
 "Strand",
 #+
 "Variant_Classification",
-#Frame_Shift_Del, Frame_Shift_Ins, In_Frame_Del, In_Frame_Ins, Missense_Mutation, Nonsense_Mutation, Silent, Splice_Site, Translation_Start_Site, Nonstop_Mutation, 3'UTR, 3'Flank, 5'UTR, 5'Flank, IGR1 , Intron, RNA, Targeted_Region
+#Frame_Shift_Del, Frame_Shift_Ins, In_Frame_Del, In_Frame_Ins, Missense_Mutation, Nonsense_Mutation, Silent, Splice_Site, Translation_Start_Site, Nonstop_Mutation, 3'UTR, 3'Flank, 5'UTR, 5'Flank, IGR , Intron, RNA, Targeted_Region
+#Added: De_novo_Start_OutOfFrame, Start_Codon_SNP, lncRNA
 "Variant_Type",
 #Type of mutation. TNP (tri-nucleotide polymorphism) is analogous to DNP but for 3 consecutive nucleotides. ONP (oligo-nucleotide polymorphism) is analogous to TNP but for consecutive runs of 4 or more.
 #SNP, DNP, TNP, ONP, INS, DEL, or Consolidated
@@ -202,13 +203,15 @@ maf_conform <- function(x) {
 
 	# convert fields with controlled vocabular to factors
 
-	x$Variant_Classification <- factor(x$Variant_Classification,
-		levels = c(
-			"Frame_Shift_Del", "Frame_Shift_Ins", "In_Frame_Del", "In_Frame_Ins",
-		 	"Missense_Mutation", "Nonsense_Mutation", "Silent", "Splice_Site",
-		 	"Translation_Start_Site", "Nonstop_Mutation", "3'UTR", "3'Flank", 
-			"5'UTR", "5'Flank", "IGR1" , "Intron", "RNA", "Targeted_Region"
-		)
+	x$Variant_Classification <- factor(x$Variant_Classification
+		#,
+		#levels = c(
+		#	"Frame_Shift_Del", "Frame_Shift_Ins", "In_Frame_Del", "In_Frame_Ins",
+		# 	"Missense_Mutation", "Nonsense_Mutation", "Silent", "Splice_Site",
+		# 	"Translation_Start_Site", "Nonstop_Mutation", "3'UTR", "3'Flank", 
+		#	"5'UTR", "5'Flank", "IGR" , "Intron", "RNA", "Targeted_Region",
+		#	"De_novo_Start_OutOfFrame", "Start_Codon_SNP", "lincRNA"
+		#)
 	);
 
 	x$Variant_Type <- factor(x$Variant_Type,
@@ -251,6 +254,8 @@ qread.maf <- function(file, type, conform=TRUE, ...) {
 
 	if (conform) {
 		x <- maf_conform(x);
+		attr(x, "format") <- "maf";
+		attr(x, "version") <- maf.version;
 	}
 
 	x
@@ -259,9 +264,15 @@ qread.maf <- function(file, type, conform=TRUE, ...) {
 #' @method qwrite maf
 #' @export
 qwrite.maf <- function(x, file, type, ...) {
+	if (is.null(attr(x, "format"))) {
+		warning("`x` has no `format` attribute: x may not be in maf format");
+	} else if (attr(x, "format") != "maf") {
+		stop("`attr(x, \"format\")` indicates that `x` is not in maf format");
+	}
+
 	x <- maf_conform(x);
 
-	cat(sprintf("#version %s\n", maf.version), file=file);
+	cat(sprintf("#version %s\n", attr(x, "version")), file=file);
 	suppressWarnings(
 		write.table(x, file,
 			quote=FALSE, sep="\t", row.names=FALSE, col.names=TRUE, append=TRUE, ...)
