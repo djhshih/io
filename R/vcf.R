@@ -107,6 +107,8 @@ qread.vcf <- function(file, type, single.sample=FALSE, ...) {
 		x[[i]] <- parse_variant(x[[i]], x$format)
 	}
 
+	attr(x, "format") <- "vcf";
+	attr(x, "version") <- sub(meta[1], "fileformat=VCFv([0-9]+.[0-9]+)", "\\1");
 	attr(x, "meta") <- meta;
 
 	#options(warn=warn.old);
