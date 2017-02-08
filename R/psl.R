@@ -1,6 +1,6 @@
 #' @method qread psl
 #' @export
-#' @param base  conver the coordinate system to a specified base: 0 or 1
+# @param base  convert the coordinate system to a specified base: 0 or 1
 qread.psl <- function(file, type, base=1, ...) {
 	if (is.character(file)) {
 		file <- base::file(file, "r");
