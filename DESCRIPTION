@@ -1,7 +1,7 @@
 Package: io
 Type: Package
 Title: A Unified Framework for Input-Output Operations in R
-Version: 0.2.3
+Version: 0.2.5
 Date: 2016-04-03
 Author: David J. H. Shih
 Maintainer: David J. H. Shih <djh.shih@gmail.com>
