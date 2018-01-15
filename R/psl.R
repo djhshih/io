@@ -8,7 +8,6 @@ qread.psl <- function(file, type, base=1, ...) {
 
 	l <- readLines(file, n=1);
 	if (l != "psLayout version 3") {
-		close(file);
 		stop("Format is not psLayout version 3");
 	}
 
@@ -25,7 +24,6 @@ qread.psl <- function(file, type, base=1, ...) {
 	# read rest of file as normal table
 	x <- read.table(file, header=FALSE, sep="\t",
 		colClasses=c(rep("integer", 8), rep("character", 2), rep("integer", 3), "character", rep("integer", 4), rep("character", 3)));
-	close(file);
 
 	colnames(x) <- c(
 		"matches",
