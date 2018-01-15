@@ -2,28 +2,35 @@
 #' @export
 # @param base  convert the coordinate system to a specified base: 0 or 1
 qread.psl <- function(file, type, base=1, ...) {
-	if (is.character(file)) {
+
+	if (is.character(file) || is.filename(file)) {
+		close.file <- TRUE;
 		file <- base::file(file, "r");
+	} else {
+		# do not close file if it is a connection object
+		close.file <- FALSE;
 	}
 
 	l <- readLines(file, n=1);
 	if (l != "psLayout version 3") {
+		if (close.file) close(file);
 		stop("Format is not psLayout version 3");
 	}
 
-	headers <- readLines(file, n=4)
+	headers <- readLines(file, n=4);
 
 	# check separator is detected properly
 	separator <- headers[4];
 
 	if (any(separator != paste0(rep("-", nchar(separator)), collapse=""))) {
-		close(file);
+		if (close.file) close(file);
 		stop("File is mal-formed: separator line not recognized properly");
 	}
 
 	# read rest of file as normal table
 	x <- read.table(file, header=FALSE, sep="\t",
 		colClasses=c(rep("integer", 8), rep("character", 2), rep("integer", 3), "character", rep("integer", 4), rep("character", 3)));
+	if (close.file) close(file);
 
 	colnames(x) <- c(
 		"matches",
