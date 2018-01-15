@@ -4,11 +4,11 @@
 		filename <- as.filename(filename);
 	}
 	if (is.filename(filename)) {
-		if (!is.null(filename$ext)) {
-			type <- filename$ext[length(filename$ext)];
-		} else {
+		if (is.null(filename$ext) || filename$ext == "") {
 			# filename has no period: assume it points to a directory
 			type <- "directory";
+		} else {
+			type <- filename$ext[length(filename$ext)];
 		}
 	}
 	# `type` may remain NULL if extension is not available
