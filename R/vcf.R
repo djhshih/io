@@ -10,13 +10,7 @@ qread.vcf <- function(file, type, single.sample=FALSE, ...) {
 	# x must be a singleton
 	parse_value <- function(x) {
 		xs <- strsplit(x, ",", fixed=TRUE)[[1]];
-		#ys <- try(as.numeric(xs), silent=TRUE);
-		# Here, warning must be emitted as an error
-		#if (!inherits(ys, "try-error")) {
-		#	xs <- ys;
-		#}
-		#xs
-		type.convert(xs, na.strings=".", as.is=TRUE)
+		utils::type.convert(xs, na.strings=".", as.is=TRUE)
 	}
 
 	parse_info <- function(info) {
