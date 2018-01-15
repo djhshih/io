@@ -1,9 +1,22 @@
 #' @method qread numeric
 #' @export
 qread.vector <- function(
-	file, type, column=1, class=NA, ...
+	file, type, class=NA, ...
 ) {
-	read.table(file, header=FALSE, stringsAsFactors=FALSE, colClasses=class, ...)[,column]
+	x <- readLines(file, ...);
+
+	if (is.na(class)) {
+		# set as.is=TRUE to disable character to factor conversion
+		utils::type.convert(x, as.is=TRUE, ...)
+	} else if (class == "numeric") {
+		as.numeric(x)
+	} else if (class == "integer") {
+		as.integer(x)
+	} else if (class == "logical") {
+		as.logical(x)
+	} else if (class == "complex") {
+		as.complex(x)
+	}
 }
 
 #' @method qwrite numeric
@@ -25,7 +38,7 @@ qwrite.numeric <- qwrite.character <- qwrite.vector <- function(
 #' @method qread vtr
 #' @export
 qread.vtr <- function(file, type, ...) {
-	qread.vector(file)
+	qread.vector(file, ...)
 }
 
 #' @method qwrite vtr
