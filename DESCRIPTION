@@ -1,8 +1,8 @@
 Package: io
 Type: Package
 Title: A Unified Framework for Input-Output Operations in R
-Version: 0.3.1
-Date: 2018-12-18
+Version: 0.3.2
+Date: 2019-12-16
 Author: David J. H. Shih
 Maintainer: David J. H. Shih <djh.shih@gmail.com>
 Description: One function to read files. One function to write files. One
@@ -21,4 +21,4 @@ Suggests:
 URL: https://bitbucket.org/djhshih/io
 BugReports: https://bitbucket.org/djhshih/io/issues
 License: GPL (>= 3)
-RoxygenNote: 6.1.0
+RoxygenNote: 7.0.2
