@@ -1,10 +1,10 @@
 #' @method qread data.frame
 #' @export
 qread.data.frame <- function(
-	file, type, header=TRUE, sep=" ", check.names=TRUE, row.names=1, ...
+	file, type, header=TRUE, sep=" ", check.names=TRUE, row.names=1, quote="\"", ...
 ) {
 	read.table(file,
-		header=header, sep=sep, check.names=check.names, row.names=row.names, ...)
+		header=header, sep=sep, check.names=check.names, row.names=row.names, quote=quote, ...)
 }
 
 #' @method qwrite data.frame
@@ -19,12 +19,12 @@ qwrite.data.frame <- function(
 #' @method qread dfm
 #' @export
 qread.dfm <- function(file, type, ...) {
-	qread.data.frame(file)
+	qread.data.frame(file, ...)
 }
 
 #' @method qwrite dfm
 #' @export
 qwrite.dfm <- function(x, file, type, ...) {
-	qwrite.data.frame(x, file)
+	qwrite.data.frame(x, file, ...)
 }
 
