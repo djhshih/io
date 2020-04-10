@@ -15,7 +15,7 @@ qread.seg <- function(file, type, ...) {
 	# assume first four columns are:
 	# name (character), chromosome (character), start (integer), end (integer)
 	x <- read.table(f, sep="\t", header=FALSE,
-		colClasses=c("character", "character", "integer", "integer",
+		colClasses=c("character", "character", "numeric", "numeric",
 			rep("numeric", length(header)-4)), ...);
 	colnames(x) <- header;
 
