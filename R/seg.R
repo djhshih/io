@@ -9,7 +9,7 @@ qread.seg <- function(file, type, ...) {
 		f <- file;
 	}
 
-	header <- scan(f, character(), nlines=1, comment.char="#", quiet=TRUE);
+	header <- scan(f, character(), sep="\t", nlines=1, comment.char="#", quiet=TRUE);
 
 	# continue reading the file connection
 	# assume first four columns are:
