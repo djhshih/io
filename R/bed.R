@@ -86,8 +86,10 @@ qread.bed <- function(file, type, base=1, ...) {
 #' @method qwrite bed
 #' @export
 # attribute base: coordinate system used in \code{x}: 0 or 1
-qwrite.bed <- function(x, file, type, ...) {
+# track header can only be written if the file is a file name
+qwrite.bed <- function(x, file, type, track.header=FALSE, ...) {
 	stopifnot(attr(x, "base") != NULL);
+
 	if (attr(x, "base") == 1) {
 		# current coordinate is 1-based, convert to 0-based, as per 
 		# BED format specification
@@ -100,5 +102,17 @@ qwrite.bed <- function(x, file, type, ...) {
 	if ("blockStarts" %in% colnames(x)) {
 		x$blockStarts <- lapply(x$blockStarts, paste, sep=",");
 	}
-	write.table(x, file, sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE, na=".", ...)
+
+	if (track.header) {
+		writeLines(track_attributes(x), file);
+	}
+
+	write.table(x, file, sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE, 
+		na=".", append=track.header, ...);
 }
+
+track_attributes <- function(x) {
+	attrs <- attributes(x)$track;
+	paste0(paste0(names(attrs), "=", dQuote(unlist(attrs))), collapse=" ")
+}
+
