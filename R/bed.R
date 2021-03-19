@@ -100,5 +100,5 @@ qwrite.bed <- function(x, file, type, ...) {
 	if ("blockStarts" %in% colnames(x)) {
 		x$blockStarts <- lapply(x$blockStarts, paste, sep=",");
 	}
-	write.table(x, file, sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE, na=".")
+	write.table(x, file, sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE, na=".", ...)
 }
