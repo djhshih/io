@@ -29,12 +29,12 @@ qcache <- function(expr, file, cache=getOption("cache"), mkpath=TRUE, verbose=TR
 	filename <- file;
 
 	# Convert filenamer::filename to character
-	if (is.filename(file)) file <- as.character(file);
+	if (is.filename(file)) file <- as.character(file, simplify=TRUE);
 
 	if (cache && file.exists(file)) {
 		x <- qread(filename);
 		if (verbose) {
-			message("Using cached data from ", file);
+			message("Using cached data from ", as.character(filename));
 		}
 	} else {
 		x <- eval(substitute(expr), parent.frame(), parent.frame());
