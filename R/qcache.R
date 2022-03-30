@@ -32,7 +32,7 @@ qcache <- function(expr, file, cache=getOption("cache"), mkpath=TRUE, verbose=TR
 	if (is.filename(file)) file <- as.character(file, simplify=TRUE);
 
 	if (cache && file.exists(file)) {
-		x <- qread(filename);
+		x <- qread(file);
 		if (verbose) {
 			message("Using cached data from ", as.character(filename));
 		}
