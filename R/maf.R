@@ -245,7 +245,7 @@ maf_conform <- function(x) {
 
 #' @method qread maf
 #' @export
-qread.maf <- function(file, type, conform=TRUE, ...) {
+qread.maf <- function(file, type, conform=FALSE, ...) {
 	x <- read.table(file,
 		sep="\t", header=TRUE,
 		row.names=NULL, stringsAsFactors=FALSE,
