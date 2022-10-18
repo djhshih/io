@@ -4,7 +4,7 @@
 		filename <- as.filename(filename);
 	}
 	if (is.filename(filename)) {
-		if (is.null(filename$ext) || filename$ext == "") {
+		if (is.null(filename$ext) || filename$ext[length(filename$ext)] == "") {
 			# filename has no period: assume it points to a directory
 			type <- "directory";
 		} else {
