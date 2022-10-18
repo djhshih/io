@@ -3,7 +3,7 @@
 qread.feather <- function(file, type, ...) {
 	.check_package("arrow");
 
-	base::read_feather(file, ...)
+	arrow::read_feather(file, ...)
 }
 
 #' @method qwrite feather
@@ -11,7 +11,7 @@ qread.feather <- function(file, type, ...) {
 qwrite.feather <- function(x, file, type, ...) {
 	.check_package("arrow");
 
-	base::write_feather(x, file, ...)
+	arrow::write_feather(x, file, ...)
 }
 
 qread.fr <- qread.feather;

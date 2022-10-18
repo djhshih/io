@@ -3,7 +3,7 @@
 qread.parquet <- function(file, type, ...) {
 	.check_package("arrow");
 
-	base::read_parquet(file, ...)
+	arrow::read_parquet(file, ...)
 }
 
 #' @method qwrite parquet
@@ -11,7 +11,7 @@ qread.parquet <- function(file, type, ...) {
 qwrite.parquet <- function(x, file, type, ...) {
 	.check_package("arrow");
 
-	base::write_parquet(x, file, ...)
+	arrow::write_parquet(x, file, ...)
 }
 
 qread.pq <- qread.parquet;
