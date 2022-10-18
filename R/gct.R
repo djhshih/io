@@ -16,7 +16,7 @@ qread.gct <- function(file, type, ...) {
 	}
 
 	if (format.str == "#1.3") {
-		stop("GCT v1.3 is not supported yet."
+		stop("GCT v1.3 is not supported yet.")
 	}
 
 	dims <- scan(f, integer(), nlines=1, sep=sep, quiet=TRUE);
