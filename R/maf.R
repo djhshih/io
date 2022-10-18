@@ -245,12 +245,12 @@ maf_conform <- function(x) {
 
 #' @method qread maf
 #' @export
-qread.maf <- function(file, type, conform=FALSE, ...) {
+qread.maf <- function(file, type, conform=FALSE, comment.char="#", ...) {
 	x <- read.table(file,
 		sep="\t", header=TRUE,
 		row.names=NULL, stringsAsFactors=FALSE,
 		check.names=FALSE, na.strings=c("NA", "---"),
-		blank.lines.skip=TRUE, comment.char="#", quote="");
+		blank.lines.skip=TRUE, comment.char=comment.char, quote="");
 
 	if (conform) {
 		x <- maf_conform(x);
