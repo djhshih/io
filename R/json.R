@@ -1,15 +1,15 @@
 #' @method qread json
 #' @export
 qread.json <- function(file, type, ...) {
-	.check_package("jsonlite");
+	.check_package("rjson");
 
-	jsonlite::unserializeJSON(paste(readLines(file), collapse="\n"), ...)
+	rjson::fromJSON(file = file)
 }
 
 #' @method qwrite json
 #' @export
 qwrite.json <- function(x, file, type, append=FALSE, ...) {
-	.check_package("jsonlite");
+	.check_package("rjson");
 
-	cat(jsonlite::serializeJSON(x, ...), sep="", file=file, append=append)
+	cat(rjson::toJSON(x), sep="", file=file, append=append)
 }
