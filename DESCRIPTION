@@ -1,15 +1,15 @@
 Package: io
 Type: Package
 Title: A Unified Framework for Input-Output Operations in R
-Version: 0.3.3
-Date: 2019-12-16
+Version: 0.3.4
 Author: David J. H. Shih
 Maintainer: David J. H. Shih <djh.shih@gmail.com>
 Description: One function to read files. One function to write files. One
     function to direct plots to screen or file. Automatic file format inference
     and directory structure creation.
 Imports:
-    stringr
+    stringr,
+    methods
 Depends:
     filenamer
 Suggests:
@@ -18,8 +18,10 @@ Suggests:
     yaml (>= 2.1.13),
     rjson,
     arrow,
+    SummarizedExperiment,
     testthat
 URL: https://bitbucket.org/djhshih/io
 BugReports: https://bitbucket.org/djhshih/io/issues
 License: GPL (>= 3)
-RoxygenNote: 7.2.1
+Encoding: UTF-8
+RoxygenNote: 7.2.3

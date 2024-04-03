@@ -8,6 +8,7 @@
 #' @param cache  whether to cache the result
 #' @param mkpath   whether to create parent directories
 #'                 (if they do not already exists)
+#' @param verbose whether to output message
 #' @export
 #' @return a data object (object type depends on the expression
 #' @import filenamer

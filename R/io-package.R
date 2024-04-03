@@ -14,9 +14,11 @@
 #' Additionally, \code{\link{qdraw}} offers a unified interface for plotting
 #' to screen or various file formats.
 #'
-#' @docType package
-#' @name io
+#' @keywords internal
+"_PACKAGE"
+
 #' @importFrom grDevices bmp cairo_pdf cairo_ps dev.new dev.off dev.print
 #'             jpeg pdf png postscript svg tiff
 #' @importFrom utils methods read.table write.table
+#' @importFrom methods as is
 NULL
