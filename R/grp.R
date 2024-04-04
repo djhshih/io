@@ -1,6 +1,6 @@
 #' @method qread grp
 #' @export
-qread.grp <- function(file, type) { 
+qread.grp <- function(file, type, ...) {
 	read.table(file, skip=2)[,1]
 }
 
