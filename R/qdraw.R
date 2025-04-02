@@ -131,7 +131,8 @@ qdraw <- function(
 
 	# Evaluate the plotting expression
 	g <- eval(substitute(expr), parent.frame(), parent.frame());
-	if (inherits(g, c("ggplot", "gg", "egg"))) print(g);
+	# call print explicit for any ggplot-like objects
+	if (length(grep("^e?gg", class(g))) > 0) print(g);
 
 	# Finalize the plotting device
 	if (is.null(device) || is.function(device) || is.character(device)) {
