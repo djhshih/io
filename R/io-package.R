@@ -17,8 +17,7 @@
 #' @keywords internal
 "_PACKAGE"
 
-#' @importFrom grDevices bmp cairo_pdf cairo_ps dev.new dev.off dev.print
-#'             jpeg pdf png postscript svg tiff
+#' @importFrom grDevices bmp cairo_pdf cairo_ps dev.new dev.off dev.print jpeg pdf png postscript svg tiff
 #' @importFrom utils methods read.table write.table
 #' @importFrom methods as is
 NULL
