@@ -19,8 +19,9 @@ or path to existing directory}
 (if they do not already exists)}
 
 \item{symlink}{whether to create a symlink to file with a simplified
-file name (ignored if file is not a \code{filename} object);
-an existing file will not be overwritten but an existing
+file name (ignored if file is not a \code{filename} or
+\code{character});
+any existing file will not be overwritten but any existing
 symlink will be}
 
 \item{...}{other arguments passed to the underlying function}

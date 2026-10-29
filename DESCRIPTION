@@ -26,4 +26,4 @@ URL: https://bitbucket.org/djhshih/io
 BugReports: https://bitbucket.org/djhshih/io/issues
 License: GPL (>= 3)
 Encoding: UTF-8
-RoxygenNote: 7.2.3
+Config/roxygen2/version: 8.0.0
