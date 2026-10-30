@@ -7,7 +7,8 @@ qread.hdf5 <- function(file, type, ...) {
 
 	opt <- setup();	
 
-	vars <- trimws(rhdf5::h5ls(file)$name);
+	contents <- rhdf5::h5ls(file);
+	vars <- trimws(contents$name[contents$group == "/"]);
 	if (
 		! "author" %in% vars ||
 		! "io::qwrite" %in% rhdf5::h5read(file, name="author")
@@ -52,7 +53,7 @@ qread.hdf5 <- function(file, type, ...) {
 }
 
 .read_hdf5_matrix <- function(file, vars) {
-	x <- rhdf5::h5read(file, name="data");
+	x <- rhdf5::h5read(file, name="data", native=TRUE);
 	if ("dimnames" %in% vars) {
 		dimnames(x) <- rhdf5::h5read(file, name="dimnames");
 	}
@@ -104,7 +105,19 @@ qwrite.hdf5 <- function(x, file, type, force=FALSE, ...) {
 	}
 	if (length(type.i) == 0) {
 		if (force) {
-			rhdf5::h5save(x, file=file);
+			if (is.list(x)) {
+				if (is.null(names(x))) {
+						names(x) <- 1:length(x);
+				}
+				lapply(names(x),
+					function(name) {
+						rhdf5::h5write(x[[name]], file, name);
+					}
+				)
+			} else {
+				data <- x;
+				rhdf5::h5save(data, file=file);
+			}
 		} else {
 			stop("Writting ", class(x), " to HDF5 format is not supported; ",
 				"set force=TRUE to write to HDF5 format anyway ",
@@ -141,7 +154,7 @@ hdf5.supported.types <- c("data.frame", "matrix", "array", "vector");
 
 .write_hdf5_matrix <- function(x, file) {
 	rhdf5::h5write("matrix", file, "type");
-	rhdf5::h5write(x, file, "data");
+	rhdf5::h5write(x, file, "data", native=TRUE);
 	if (!is.null(dimnames(x))) {
 		rhdf5::h5write(dimnames(x), file, "dimnames");
 	}
@@ -149,7 +162,7 @@ hdf5.supported.types <- c("data.frame", "matrix", "array", "vector");
 
 .write_hdf5_array <- function(x, file) {
 	rhdf5::h5write("array", file, "type");
-	rhdf5::h5write(x, file, "data");
+	rhdf5::h5write(x, file, "data", native=TRUE);
 	if (!is.null(dimnames(x))) {
 		rhdf5::h5write(dimnames(x), file, "dimnames");
 	}
