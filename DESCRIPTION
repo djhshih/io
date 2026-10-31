@@ -1,7 +1,7 @@
 Package: io
 Type: Package
 Title: A Unified Framework for Input-Output Operations in R
-Version: 0.3.4
+Version: 0.4.0
 Authors@R: person(given = c("David", "J.", "H."),
                   family = "Shih",
                   role = c("aut", "cre"),
@@ -11,7 +11,8 @@ Description: One function to read files. One function to write files. One
     and directory structure creation.
 Imports:
     stringr,
-    methods
+    methods,
+    Matrix
 Depends:
     filenamer
 Suggests:

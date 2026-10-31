@@ -32,13 +32,26 @@ qwrite.matrix <- function(
 		quote=quote, sep=sep, row.names=row.names, col.names=col.names, ...)
 }
 
+#' @method qread mtsv
+#' @export
+qread.mtsv <- qread.matrix;
+
+#' @method qwrite mtsv
+#' @export
+qwrite.mtsv <- qwrite.matrix;
+
+
 #' @method qread mtx
 #' @export
-qread.mtx <- qread.matrix;
+qread.mtx <- function(file, ...) {
+	Matrix::readMM(file)
+}
 
 #' @method qwrite mtx
 #' @export
-qwrite.mtx <- qwrite.matrix;
+qwrite.mtx <- function(x, file, ...) {
+	Matrix::writeMM(x, file, ...)
+}
 
 #' @method qread dat
 #' @export
