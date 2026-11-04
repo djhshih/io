@@ -21,6 +21,10 @@ qread.hdf5 <- function(file, type, ...) {
 			}
 		);
 		names(x) <- vars;
+		# unwrap list if it is a singleton
+		if (length(x) == 1) {
+			x <- x[[1]];
+		}
 	} else {
 		if (!all(c("type", "data") %in% vars)) {
 			stop("HDF5 file is incomplete", call.=FALSE);
